@@ -1,8 +1,9 @@
-import { BoostRegistrationInvitation, BoostRegistrationInvitationConfirmation } from "@/pages/event";
+import { BoostRegistrationInvitation } from "@/pages/event";
+
 export default function Home() {
-  return (  
+  return (
     <>
-    <BoostRegistrationInvitationConfirmation />
+    {/* Boost Registration */}
     <BoostRegistrationInvitation />
     </>
   );
