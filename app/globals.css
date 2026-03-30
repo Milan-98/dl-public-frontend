@@ -13,7 +13,7 @@
       font-family: "BrittanySignature", cursive;
     }
 
-    /* Google font via next/font variable */
+    /* Manrope font - Used in invite Surface */
     .font-manrope {
       font-family: var(--font-manrope), sans-serif;
     }
