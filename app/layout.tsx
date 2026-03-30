@@ -16,9 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="antialiased">
-      <body className={manrope.className}>
-        {children}
-      </body>
+      <body className={manrope.className}>{children}</body>
     </html>
   );
 }
