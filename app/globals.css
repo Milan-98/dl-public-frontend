@@ -3,7 +3,7 @@
 @font-face {
     font-family: "BrittanySignature";
     src: url("/fonts/BrittanySignature.ttf") format("truetype");
-    font-display: swap;
+    font-display: block;
   }
 
 

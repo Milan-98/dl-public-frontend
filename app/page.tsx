@@ -1,6 +1,9 @@
-import { AddressConfirmation } from "@/surfaces/event";
+import { BoostRegistrationInvitation, BoostRegistrationInvitationConfirmation } from "@/pages/event";
 export default function Home() {
-  return (
-    <AddressConfirmation />
+  return (  
+    <>
+    <BoostRegistrationInvitationConfirmation />
+    <BoostRegistrationInvitation />
+    </>
   );
 }
