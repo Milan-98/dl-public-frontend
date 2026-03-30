@@ -12,9 +12,4 @@
     .font-brittany {
       font-family: "BrittanySignature", cursive;
     }
-
-    /* Manrope font - Used in invite Surface */
-    .font-manrope {
-      font-family: var(--font-manrope), sans-serif;
-    }
   }
