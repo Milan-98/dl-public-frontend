@@ -1,5 +1,5 @@
-import { Hero } from "@/components/boost-registration/Hero";
 import { Divider } from "@/components/boost-registration/Divider";
+import { Hero } from "@/components/boost-registration/Hero";
 import { SocialProof } from "@/components/boost-registration/SocialProof";
 export function BoostRegistrationInvitation() {
   return (
