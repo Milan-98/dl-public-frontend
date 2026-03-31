@@ -4,35 +4,64 @@ Keep it simple:
 - One default font globally
 - Extra fonts only where needed
 
-## Default Font (Whole App)
+## Fonts We Use
 
-Use `next/font` in `app/layout.tsx` and apply to `body`:
+- `Inter` -> default font for the full app (set in `app/layout.tsx`)
+- `Recoleta` -> brand/display font (used in boost registration and similar sections)
+- `Brittany Signature` -> signature/decorative font (use only where needed)
 
-```tsx
-const manrope = Manrope({ subsets: ["latin"] });
-<body className={manrope.className}>{children}</body>
-```
+## Global Default Font (Inter)
 
-## Font For Specific Page/Component
-
-Scope the font locally:
+Use `next/font/google` in `app/layout.tsx` and apply to `body`:
 
 ```tsx
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"] });
-<h1 className={playfair.className}>Title</h1>
+const inter = Inter({ subsets: ["latin"] });
+<body className={inter.className}>{children}</body>
 ```
 
-## Weights (light, bold, etc.)
+## Local Fonts (Recoleta, Brittany Signature)
+
+We load local fonts with `next/font/local` in one shared file:
+- `utils/fonts.ts`
+
+```tsx
+import localFont from "next/font/local";
+
+export const recoleta = localFont({
+  src: "../public/fonts/Recoleta.otf",
+  display: "swap",
+});
+
+export const brittanySignature = localFont({
+  src: "../public/fonts/BrittanySignature.ttf",
+  display: "swap",
+});
+```
+
+Then import anywhere:
+
+```tsx
+import { recoleta, brittanySignature } from "@/utils/fonts";
+
+<h1 className={recoleta.className}>Heading</h1>
+<p className={brittanySignature.className}>Signature</p>
+```
+
+## Where To Use What
+
+- `Inter`: body text, forms, UI labels, paragraphs
+- `Recoleta`: hero headings, section titles, marketing headlines
+- `Brittany Signature`: signature text only (small decorative usage)
+
+## Font Weight Usage
 
 Use Tailwind classes:
 `font-light`, `font-normal`, `font-semibold`, `font-bold`
 
-## Custom Local Font
-
-Add `@font-face` in `app/globals.css`, then use a utility class only where needed (example: signature text).
-
 ## Rules
 
-- Do not import many fonts in root layout.
-- Keep decorative fonts scoped to components.
-- Prefer variable fonts when possible.
+- Keep `Inter` as the only global default.
+- Import local fonts from `@/utils/fonts` (single source of truth).
+- Do not redefine the same font in multiple files.
+- Keep decorative fonts (`Brittany Signature`) scoped and limited.
+- Prefer `.woff2` files for production when available.

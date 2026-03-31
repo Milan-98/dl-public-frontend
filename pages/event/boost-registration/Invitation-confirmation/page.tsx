@@ -1,7 +1,11 @@
+import { fontBrittanySignature } from "@/utils/fonts";
+
 export function BoostRegistrationInvitationConfirmation() {
   return (
     <>
-      <h1 className="font-brittany">Boost Registration Invitation Confirmation</h1>
+      <h1 className={fontBrittanySignature.className}>
+        Boost Registration Invitation Confirmation
+      </h1>
     </>
   );
 }

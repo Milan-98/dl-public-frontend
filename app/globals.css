@@ -1,14 +1,1 @@
 @import "tailwindcss";
-/* Signature font */
-@font-face {
-  font-family: "BrittanySignature";
-  src: url("/fonts/BrittanySignature.ttf") format("truetype");
-  font-display: block;
-}
-
-@layer utilities {
-  /* Signature font */
-  .font-brittany {
-    font-family: "BrittanySignature", cursive;
-  }
-}
