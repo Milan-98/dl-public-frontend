@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format": "biome format --write --files-ignore-unknown=true --vcs-enabled=true --vcs-client-kind=git --vcs-use-ignore-file=true ."
+    "format": "biome check --write --unsafe --files-ignore-unknown=true --vcs-enabled=true --vcs-client-kind=git --vcs-use-ignore-file=true ."
   },
   "dependencies": {
     "next": "16.2.1",

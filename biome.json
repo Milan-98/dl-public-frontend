@@ -12,7 +12,12 @@
     "useIgnoreFile": true
   },
   "linter": {
-    "enabled": false
+    "enabled": true,
+    "rules": {
+      "nursery": {
+        "useSortedClasses": "on"
+      }
+    }
   },
   "javascript": {
     "formatter": {

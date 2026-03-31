@@ -11,35 +11,35 @@ export function SocialProof() {
           alt="Google"
           width={40}
           height={40}
-          className="rounded-full border border-[#00000014] outline outline-white outline-offset-1"
+          className="ml-2 rounded-full border border-[#00000014] outline outline-white outline-offset-1"
         />
         <Image
           src="https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg"
           alt="Google"
           width={40}
           height={40}
-          className="rounded-full border border-[#00000014]   -ml-3 shadow-white shadow-sm"
+          className="-ml-3 rounded-full border border-[#00000014] shadow-sm shadow-white"
         />
         <Image
           src="https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg"
           alt="Google"
           width={40}
           height={40}
-          className="rounded-full border border-[#00000014]   -ml-3 shadow-white shadow-sm"
+          className="-ml-3 rounded-full border border-[#00000014] shadow-sm shadow-white"
         />
         <Image
           src="https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg"
           alt="Google"
           width={40}
           height={40}
-          className="rounded-full border border-[#00000014]   -ml-3 shadow-white shadow-sm"
+          className="-ml-3 rounded-full border border-[#00000014] shadow-sm shadow-white"
         />
         <Image
           src="https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg"
           alt="Google"
           width={40}
           height={40}
-          className="rounded-full border border-[#00000014]   -ml-3 shadow-white shadow-sm"
+          className="-ml-3 rounded-full border border-[#00000014] shadow-sm shadow-white"
         />
       </div>
     </div>

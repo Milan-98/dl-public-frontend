@@ -7,22 +7,22 @@ export function Hero() {
       <Image
         src="https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg"
         alt="Hero"
-        className="rounded-full bg-[#C1D3BB] border-[#00000014] mx-auto mb-6"
+        className="mx-auto mb-6 rounded-full border-[#00000014] bg-[#C1D3BB]"
         width={64}
         height={64}
       />
       {/* name */}
       <h1
-        className={`${fontBrittanySignature.className} text-[#6941C6] text-5xl sm:text-6xl text-center sm:py-4 mb-6`}
+        className={`${fontBrittanySignature.className} mb-6 text-center text-5xl text-[#6941C6] sm:py-4 sm:text-6xl`}
       >
         Venkatesh Reddy!
       </h1>
       <h2
-        className={`${fontRecoleta.className} sm:text-3xl text-2xl text-center text-[#181D27] mb-4 sm:mb-6`}
+        className={`${fontRecoleta.className} mb-4 text-center text-2xl text-[#181D27] sm:mb-6 sm:text-3xl`}
       >
         You're invited to Product Leaders Forum Bangalore 2026
       </h2>
-      <p className="sm:text-md  text-[#414651] text-center">
+      <p className="text-center text-[#414651] sm:text-md">
         A curated gathering of product leaders shaping the next decade of product innovation, AI,
         and digital experiences.
       </p>

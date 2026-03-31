@@ -1,3 +1,3 @@
 export function Divider() {
-  return <div className="w-full h-px bg-[#E9EAEB] my-10"></div>;
+  return <div className="my-10 h-px w-full bg-[#E9EAEB]"></div>;
 }
