@@ -2,7 +2,7 @@ import { fontBrittanySignature } from "@/utils/fonts";
 
 export function BoostRegistrationInvitationConfirmation() {
   return (
-    <div className={`ml-2 bg-[#d6e0f5] p-4 text-center`}>
+    <div className={`mb-5 ml-2 bg-[#d6e0f5] p-4 pb-5 pl-4 text-center`}>
       <h1 className={fontBrittanySignature.className}>
         Boost Registration Invitation Confirmation
       </h1>
