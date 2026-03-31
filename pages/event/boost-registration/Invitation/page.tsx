@@ -1,5 +1,57 @@
-import { Divider, Hero, SocialProof, EventDetail } from "@/components/boost-registration";
+import {
+  Divider,
+  Hero,
+  SocialProof,
+  EventDetail,
+  VideoSection,
+  BulletPoints,
+} from "@/components/boost-registration";
+import { CircleCheck } from "lucide-react";
 export function BoostRegistrationInvitation() {
+  const bulletPoints = {
+    title: "Why product leaders are attending",
+    bulletPoints: [
+    {
+      icon: CircleCheck,
+      title: "Learn how leading product teams are navigating AI product transformation",
+    },
+    {
+      icon: CircleCheck,
+      title: "Discover practical frameworks used by top product leaders",
+    },
+    {
+      icon: CircleCheck,
+      title: "Hear real stories from companies building globally competitive products",
+    },
+    {
+      icon: CircleCheck,
+      title: "Build relationships with experienced product leaders across industries",
+    },
+  ],
+};
+
+  const bulletPoints2 = {
+    title: "What you'll experience",
+    bulletPoints: [
+      {
+        icon: CircleCheck,
+        title: "Learn how leading product teams are navigating AI product transformation",
+      },
+      {
+        icon: CircleCheck,
+        title: "Discover practical frameworks used by top product leaders",
+      },
+      {
+        icon: CircleCheck,
+        title: "Hear real stories from companies building globally competitive products",
+      },
+      {
+        icon: CircleCheck,
+        title: "Build relationships with experienced product leaders across industries",
+      },
+    ],
+  };
+
   return (
     <div className={`bg-[#d6e0f5]`}>
       {/* Invitation Header */}
@@ -15,6 +67,11 @@ export function BoostRegistrationInvitation() {
         <Divider />
         <EventDetail />
         <Divider />
+        <VideoSection />
+        <Divider />
+        <BulletPoints bulletPoints={bulletPoints.bulletPoints} title={bulletPoints.title} />
+        <Divider />
+        <BulletPoints bulletPoints={bulletPoints2.bulletPoints} title={bulletPoints2.title} />
       </div>
     </div>
   );
