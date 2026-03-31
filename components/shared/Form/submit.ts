@@ -1,4 +1,4 @@
-import type { FormValues } from "./schema";
+import type { FormValues } from "./types";
 
 export type FormSubmissionPayload = {
   formId: string;

@@ -6,7 +6,7 @@ type FormInputProps = {
   error?: string;
   variant?: "outlined";
   size?: "sm" | "md" | "lg";
-} & InputHTMLAttributes<HTMLInputElement>;
+} & Omit<InputHTMLAttributes<HTMLInputElement>, "size">;
 
 const sizeClassMap = {
   sm: "px-3 py-2 text-sm",

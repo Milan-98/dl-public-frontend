@@ -1,4 +1,8 @@
-import type { FormValues } from "./schema";
+export type FormValues = {
+  firstName: string;
+  lastName: string;
+  workEmail: string;
+};
 
 export type FormLayoutConfig = {
   columns: 1 | 2;

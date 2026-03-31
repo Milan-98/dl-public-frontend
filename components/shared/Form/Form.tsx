@@ -1,11 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { formSchema, type FormValues } from "./schema";
+import { useMemo } from "react";
+import { useForm, type Resolver } from "react-hook-form";
+import { createFormSchema } from "./schema";
 import { submitForm, type FormSubmissionPayload } from "./submit";
 import { FormInput } from "./FormInput";
-import type { FormFieldConfig, FormLayoutConfig } from "./types";
+import type { FormFieldConfig, FormLayoutConfig, FormValues } from "./types";
 
 type FormProps = {
   submitButtonText: string;
@@ -32,13 +33,15 @@ const colSpanClassMap = {
 } as const;
 
 export function Form({ submitButtonText, formId, layout, fields, submitHandler }: FormProps) {
+  const formSchema = useMemo(() => createFormSchema(fields), [fields]);
+
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
   } = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema) as Resolver<FormValues>,
     defaultValues: fields.reduce((acc, field) => {
       acc[field.name] = field.default.value;
       return acc;

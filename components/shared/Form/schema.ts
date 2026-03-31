@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { FormFieldConfig, FormValues } from "./types";
 
 const PERSONAL_EMAIL_DOMAINS = new Set([
   "gmail.com",
@@ -19,15 +20,31 @@ const PERSONAL_EMAIL_DOMAINS = new Set([
   "zoho.com",
 ]);
 
-export const formSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required"),
-  lastName: z.string().trim().min(1, "Last name is required"),
-  workEmail: z
-    .email("Enter a valid work email")
-    .refine((email) => {
-      const domain = email.split("@")[1]?.toLowerCase() ?? "";
-      return !PERSONAL_EMAIL_DOMAINS.has(domain);
-    }, "Please use your work email"),
-});
+const EMAIL_FORMAT_SCHEMA = z.string().email("Enter a valid work email");
 
-export type FormValues = z.infer<typeof formSchema>;
+function isWorkEmail(email: string) {
+  const domain = email.split("@")[1]?.toLowerCase() ?? "";
+  return !PERSONAL_EMAIL_DOMAINS.has(domain);
+}
+
+function getFieldSchema(field: FormFieldConfig) {
+  const base = z.string().trim();
+  const required = field.required ? base.min(1, `${field.label} is required`) : base;
+
+  if (field.type !== "email") {
+    return required;
+  }
+
+  return required
+    .refine((value) => !value || EMAIL_FORMAT_SCHEMA.safeParse(value).success, "Enter a valid work email")
+    .refine((value) => !value || isWorkEmail(value), "Please use your work email");
+}
+
+export function createFormSchema(fields: FormFieldConfig[]) {
+  const shape = {} as Record<keyof FormValues, z.ZodTypeAny>;
+  fields.forEach((field) => {
+    shape[field.name] = getFieldSchema(field);
+  });
+
+  return z.object(shape);
+}
