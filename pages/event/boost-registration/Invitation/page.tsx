@@ -1,11 +1,9 @@
-import { Divider } from "@/components/boost-registration/Divider";
-import { Hero } from "@/components/boost-registration/Hero";
-import { SocialProof } from "@/components/boost-registration/SocialProof";
+import { Divider, Hero, SocialProof, EventDetail } from "@/components/boost-registration";
 export function BoostRegistrationInvitation() {
   return (
     <div className={`bg-[#d6e0f5]`}>
       {/* Invitation Header */}
-      <div className="text-center text-[#414651] text-base">
+      <div className="text-center text-base text-[#414651]">
         A personal invitation, just for you
       </div>
 
@@ -14,6 +12,9 @@ export function BoostRegistrationInvitation() {
         <Hero />
         <Divider />
         <SocialProof />
+        <Divider />
+        <EventDetail />
+        <Divider />
       </div>
     </div>
   );
