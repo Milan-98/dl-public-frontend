@@ -73,7 +73,7 @@ export function Form({ submitButtonText, formId, layout, fields, submitHandler }
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex items-center rounded-lg bg-[#155EEF] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition duration-200 hover:bg-[#004EEB] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center rounded-lg bg-[#155EEF] px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm transition duration-200 hover:bg-[#004EEB] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
       >
         {submitButtonText}
       </button>

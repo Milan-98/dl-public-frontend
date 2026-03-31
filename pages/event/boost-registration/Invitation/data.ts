@@ -127,7 +127,7 @@ export const getBoostRegistrationInvitation: GetBoostRegistrationInvitation = {
         label: "First name",
         type: "text",
         required: false,
-        placeholder: "Enter first name",
+        placeholder: "First name",
         default: { value: "" },
         ui: {
           colSpan: 1,
@@ -141,7 +141,7 @@ export const getBoostRegistrationInvitation: GetBoostRegistrationInvitation = {
         label: "Last name",
         type: "text",
         required: false,
-        placeholder: "Enter last name",
+        placeholder: "Last name",
         default: { value: "" },
         ui: {
           colSpan: 1,
@@ -155,7 +155,7 @@ export const getBoostRegistrationInvitation: GetBoostRegistrationInvitation = {
         label: "Work email",
         type: "email",
         required: true,
-        placeholder: "name@company.com",
+        placeholder: "Work email",
         default: { value: "" },
         ui: {
           colSpan: 2,

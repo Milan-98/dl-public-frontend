@@ -43,7 +43,7 @@ export function FormInput({
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[#414651]">
+      <label htmlFor={id} className=" text-sm font-medium text-[#414651] hidden">
         {label}
       </label>
       <input id={id} className={inputClassName} {...props} />

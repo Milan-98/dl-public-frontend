@@ -13,9 +13,9 @@ export function FormSection({
 }: FormSectionProps) {
   return (
     <div>
-      <div className="text-lg font-medium text-[#181D27]">{title}</div>
+      <div className="mb-6 text-lg font-medium text-[#181D27]">{title}</div>
       <Form submitButtonText={submitButtonText} formId={formId} layout={layout} fields={fields} />
-      <div className="text-center text-sm text-[#414651]">{description}</div>
+      <div className="mt-4 text-center text-sm text-[#414651]">{description}</div>
     </div>
   );
 }
