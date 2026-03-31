@@ -41,6 +41,9 @@ export function SocialProof() {
           height={40}
           className="-ml-3 rounded-full border border-[#00000014] shadow-sm shadow-white"
         />
+        <div className="-ml-3 size-10 rounded-full border border-[#00000014] bg-[#F5F5F5] flex justify-center items-center text-[#717680] shadow-sm shadow-white font-medium">
+          +5
+        </div>
       </div>
     </div>
   );
