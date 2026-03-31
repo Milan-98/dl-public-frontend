@@ -6,6 +6,7 @@ import {
   VideoSection,
   BulletPoints,
   AdditionalResources,
+  FormSection,
 } from "@/components/boost-registration";
 import { CircleCheck } from "lucide-react";
 export function BoostRegistrationInvitation() {
@@ -76,6 +77,7 @@ export function BoostRegistrationInvitation() {
         <Divider />
         <AdditionalResources />
         <Divider />
+        <FormSection />
         <Divider />
       </div>
     </div>
