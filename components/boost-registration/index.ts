@@ -5,3 +5,4 @@ export { SocialProof } from "./SocialProof";
 export { Divider } from "./Divider";
 export { VideoSection } from "./VideoSection";
 export { BulletPoints } from "./BulletPoints";
+export { AdditionalResources } from "./AdditionalResources";
