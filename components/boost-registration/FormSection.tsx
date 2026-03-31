@@ -1,15 +1,14 @@
 import { Form } from "../shared/Form/Form";
+import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
 
-export function FormSection() {
+type FormSectionProps = GetBoostRegistrationInvitation["formSection"];
+
+export function FormSection({ title, submitButtonText, description }: FormSectionProps) {
   return (
     <div>
-      <div className="text-lg font-medium text-[#181D27]">
-      Reserve your seat
-      </div>
-      <Form submitButtonText="Reserve your seat" />
-      <div className="text-sm text-[#414651] text-center">
-        Please fill in the form below to reserve your seat at the event.
-      </div>
+      <div className="text-lg font-medium text-[#181D27]">{title}</div>
+      <Form submitButtonText={submitButtonText} />
+      <div className="text-center text-sm text-[#414651]">{description}</div>
     </div>
   );
 }
