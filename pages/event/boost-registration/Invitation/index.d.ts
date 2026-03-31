@@ -1,3 +1,5 @@
+import type { FormFieldConfig, FormLayoutConfig } from "@/components/shared/Form/types";
+
 export type GetBoostRegistrationInvitation = {
     HeadText: string;
     hero: {
@@ -46,5 +48,8 @@ export type GetBoostRegistrationInvitation = {
       title: string;
       submitButtonText: string;
       description: string;
+      formId: string;
+      layout: FormLayoutConfig;
+      fields: FormFieldConfig[];
     };
   };

@@ -3,11 +3,18 @@ import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registr
 
 type FormSectionProps = GetBoostRegistrationInvitation["formSection"];
 
-export function FormSection({ title, submitButtonText, description }: FormSectionProps) {
+export function FormSection({
+  title,
+  submitButtonText,
+  description,
+  formId,
+  layout,
+  fields,
+}: FormSectionProps) {
   return (
     <div>
       <div className="text-lg font-medium text-[#181D27]">{title}</div>
-      <Form submitButtonText={submitButtonText} />
+      <Form submitButtonText={submitButtonText} formId={formId} layout={layout} fields={fields} />
       <div className="text-center text-sm text-[#414651]">{description}</div>
     </div>
   );
