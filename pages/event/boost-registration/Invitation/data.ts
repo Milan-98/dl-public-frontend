@@ -14,9 +14,8 @@ export const getBoostRegistrationInvitation: GetBoostRegistrationInvitation = {
   },
   data: {
     theme: {
-      primary: "#6941C6",
-      secondary:
-        "linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(2,0,36,1) 52%, rgba(2,0,36,1) 71%, rgba(0,212,255,1) 100%)",
+      primary: "#958a09",
+      secondary: "#414651",
     },
     HeadText: "A personal invitation, just for you",
     hero: {

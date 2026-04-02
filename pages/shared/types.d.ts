@@ -10,11 +10,11 @@ export type PageMeta = {
   invitationId?: string;
 };
 
-export type ColorToken = string;
+export type HexColor = `#${string}`;
 
 export type PageTheme = {
-  primary: ColorToken;
-  secondary: ColorToken;
+  primary: HexColor;
+  secondary: HexColor;
 };
 
 export type PageEnvelope<TData> = {
