@@ -17,7 +17,7 @@ export function Hero({ avatarSrc, inviteeName, title, description }: HeroProps) 
       />
       {/* name */}
       <h1
-        className={`${fontBrittanySignature.className} mb-6 text-center text-5xl text-[#6941C6] sm:py-4 sm:text-6xl`}
+        className={`${fontBrittanySignature.className} mb-6 text-center text-5xl text-(--theme-primary) sm:py-4 sm:text-6xl`}
       >
         {inviteeName}
       </h1>

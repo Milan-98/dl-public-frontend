@@ -10,7 +10,7 @@ export function EventDetailCard({ icon: Icon, title, subtitle, link }: { icon: L
         <div>
           <div className="text-sm text-[#535862] uppercase">{title}</div>
           {link && (
-            <Link href={link} className="text-sm font-medium text-[#6941C6]" target="_blank">
+            <Link href={link} className="text-sm font-medium text-(--theme-primary)" target="_blank">
               {subtitle}
             </Link>
           )}
