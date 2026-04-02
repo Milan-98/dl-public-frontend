@@ -14,7 +14,7 @@ export const getBoostRegistrationInvitation: GetBoostRegistrationInvitation = {
   },
   data: {
     theme: {
-      primary: "#958a09",
+      primary: "#6941C6",
       secondary: "#414651",
     },
     HeadText: "A personal invitation, just for you",
