@@ -2,7 +2,7 @@ import { EventDetailCard } from "./EventDetailCard";
 import { getLucideIcon } from "@/utils/lucideIcon";
 import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
 
-type EventDetailProps = GetBoostRegistrationInvitation["eventDetail"];
+type EventDetailProps = GetBoostRegistrationInvitation["data"]["eventDetail"];
 
 export function EventDetail({ title, items }: EventDetailProps) {
   return (

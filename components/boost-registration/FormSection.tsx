@@ -1,7 +1,7 @@
 import { Form } from "../shared/Form/Form";
 import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
 
-type FormSectionProps = GetBoostRegistrationInvitation["formSection"];
+type FormSectionProps = GetBoostRegistrationInvitation["data"]["formSection"];
 
 export function FormSection({
   title,

@@ -1,7 +1,7 @@
 import { VideoPlayer } from "../shared/VideoPlayer";
 import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
 
-type VideoSectionProps = GetBoostRegistrationInvitation["videoSection"];
+type VideoSectionProps = GetBoostRegistrationInvitation["data"]["videoSection"];
 
 export function VideoSection({ title, description }: VideoSectionProps) {
   return (

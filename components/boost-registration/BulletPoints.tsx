@@ -6,8 +6,8 @@ export function BulletPoints({
   bulletPoints,
   title,
 }: {
-  bulletPoints: GetBoostRegistrationInvitation["bulletSections"][number]["bulletPoints"];
-  title: GetBoostRegistrationInvitation["bulletSections"][number]["title"];
+  bulletPoints: GetBoostRegistrationInvitation["data"]["bulletSections"][number]["bulletPoints"];
+  title: GetBoostRegistrationInvitation["data"]["bulletSections"][number]["title"];
 }) {
   return (
     <div>

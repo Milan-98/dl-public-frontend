@@ -12,10 +12,11 @@ import { Fragment } from "react";
 import { getBoostRegistrationInvitation } from "./data";
 
 export function BoostRegistrationInvitation() {
-  const invitationData = getBoostRegistrationInvitation;
+  const invitationData = getBoostRegistrationInvitation.data;
+  const { primary } = invitationData.theme;
 
   return (
-    <div className={`bg-[#d6e0f5]`}>
+    <div style={{ background: primary }}>
       {/* Invitation Header */}
       <div className="text-center text-base text-[#414651]">{invitationData.HeadText}</div>
       {/* Main Section */}

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
 
-type SocialProofProps = GetBoostRegistrationInvitation["socialProof"];
+type SocialProofProps = GetBoostRegistrationInvitation["data"]["socialProof"];
 
 export function SocialProof({
   title,

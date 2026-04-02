@@ -2,7 +2,7 @@ import { Resources } from "../shared/Resources";
 import { getLucideIcon } from "@/utils/lucideIcon";
 import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
 
-type AdditionalResourcesProps = GetBoostRegistrationInvitation["additionalResources"];
+type AdditionalResourcesProps = GetBoostRegistrationInvitation["data"]["additionalResources"];
 
 export function AdditionalResources({ title, description, resource }: AdditionalResourcesProps) {
   return (

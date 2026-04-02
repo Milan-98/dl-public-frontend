@@ -1,168 +1,186 @@
 import type { GetBoostRegistrationInvitation } from "./index";
 
 export const getBoostRegistrationInvitation: GetBoostRegistrationInvitation = {
-  HeadText: "A personal invitation, just for you",
-  hero: {
-    avatarSrc: "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
-    inviteeName: "Venkatesh!",
-    title: "You're invited to Product Leaders Forum Bangalore 2026",
-    description:
-      "A curated gathering of product leaders shaping the next decade of product innovation, AI, and digital experiences.",
+  meta: {
+    id: "boost-registration-invitation",
+    version: 1,
+    title: "Boost Registration Invitation",
+    description: "Personalized invitation page for boost registration event flow.",
+    createdBy: "dl-public-frontend",
+    createdAt: "2026-04-02T00:00:00.000Z",
+    campaignId: "boost-registration-campaign",
+    recipientId: "venkatesh",
+    invitationId: "boost-registration-invitation",
   },
-  socialProof: {
-    title:
-      "38 other product leaders from Google, Uber and Microsoft are already attending this event",
-    avatarSrcs: [
-      "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
-      "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
-      "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
-      "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
-      "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
-      "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
-    ],
-    description:
-      "You might know some of them. Join fellow product leaders who have already confirmed their spot.",
-  },
-  eventDetail: {
-    title: "Event details at a glance",
-    items: [
-      {
-        icon: "Building2",
-        title: "Event",
-        subtitle: "Product Leaders Forum Bangalore 2026",
-        link: "https://www.productleadersforum.com/bangalore-2026",
-      },
-      {
-        icon: "CalendarCheck2",
-        title: "Dates",
-        subtitle: "June 14 - 15, 2026",
-      },
-      {
-        icon: "MapPin",
-        title: "Venue",
-        subtitle: "The Leela Palace, Bangalore",
-        link: "https://www.google.com/maps/place/The+Leela+Palace+Bangalore/@12.9715987,77.5637109,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae1670c9b44e6d:0x5d8473686623f517!8m2!3d12.9715987!4d77.5658996!16s%2Fg%2F11c4022jzn?entry=ttu&g_ep=EgoyMDI2MDIyMi4wIKXMDSoASAFQAw%3D%3D",
-      },
-      {
-        icon: "Clock4",
-        title: "Duration",
-        subtitle: "6:00 PM - 7:00 PM",
-      },
-    ],
-  },
-  videoSection: {
-    title: "A personal message for you, Aarav",
-    description: "Priya recorded this short invitation to personally invite you.",
-  },
-  bulletSections: [
-    {
-      title: "Why product leaders are attending",
-      bulletPoints: [
+  data: {
+    theme: {
+      primary: "#6941C6",
+      secondary:
+        "linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(2,0,36,1) 52%, rgba(2,0,36,1) 71%, rgba(0,212,255,1) 100%)",
+    },
+    HeadText: "A personal invitation, just for you",
+    hero: {
+      avatarSrc: "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
+      inviteeName: "Venkatesh!",
+      title: "You're invited to Product Leaders Forum Bangalore 2026",
+      description:
+        "A curated gathering of product leaders shaping the next decade of product innovation, AI, and digital experiences.",
+    },
+    socialProof: {
+      title:
+        "38 other product leaders from Google, Uber and Microsoft are already attending this event",
+      avatarSrcs: [
+        "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
+        "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
+        "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
+        "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
+        "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
+        "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
+      ],
+      description:
+        "You might know some of them. Join fellow product leaders who have already confirmed their spot.",
+    },
+    eventDetail: {
+      title: "Event details at a glance",
+      items: [
         {
-          icon: "CircleCheck",
-          title: "Learn how leading product teams are navigating AI product transformation",
+          icon: "Building2",
+          title: "Event",
+          subtitle: "Product Leaders Forum Bangalore 2026",
+          link: "https://www.productleadersforum.com/bangalore-2026",
         },
         {
-          icon: "CircleCheck",
-          title: "Discover practical frameworks used by top product leaders",
+          icon: "CalendarCheck2",
+          title: "Dates",
+          subtitle: "June 14 - 15, 2026",
         },
         {
-          icon: "CircleCheck",
-          title: "Hear real stories from companies building globally competitive products",
+          icon: "MapPin",
+          title: "Venue",
+          subtitle: "The Leela Palace, Bangalore",
+          link: "https://www.google.com/maps/place/The+Leela+Palace+Bangalore/@12.9715987,77.5637109,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae1670c9b44e6d:0x5d8473686623f517!8m2!3d12.9715987!4d77.5658996!16s%2Fg%2F11c4022jzn?entry=ttu&g_ep=EgoyMDI2MDIyMi4wIKXMDSoASAFQAw%3D%3D",
         },
         {
-          icon: "CircleCheck",
-          title: "Build relationships with experienced product leaders across industries",
+          icon: "Clock4",
+          title: "Duration",
+          subtitle: "6:00 PM - 7:00 PM",
         },
       ],
     },
-    {
-      title: "What you'll experience",
-      bulletPoints: [
+    videoSection: {
+      title: "A personal message for you, Aarav",
+      description: "Priya recorded this short invitation to personally invite you.",
+    },
+    bulletSections: [
+      {
+        title: "Why product leaders are attending",
+        bulletPoints: [
+          {
+            icon: "CircleCheck",
+            title: "Learn how leading product teams are navigating AI product transformation",
+          },
+          {
+            icon: "CircleCheck",
+            title: "Discover practical frameworks used by top product leaders",
+          },
+          {
+            icon: "CircleCheck",
+            title: "Hear real stories from companies building globally competitive products",
+          },
+          {
+            icon: "CircleCheck",
+            title: "Build relationships with experienced product leaders across industries",
+          },
+        ],
+      },
+      {
+        title: "What you'll experience",
+        bulletPoints: [
+          {
+            icon: "CircleCheck",
+            title: "Learn how leading product teams are navigating AI product transformation",
+          },
+          {
+            icon: "CircleCheck",
+            title: "Discover practical frameworks used by top product leaders",
+          },
+          {
+            icon: "CircleCheck",
+            title: "Hear real stories from companies building globally competitive products",
+          },
+          {
+            icon: "CircleCheck",
+            title: "Build relationships with experienced product leaders across industries",
+          },
+        ],
+      },
+    ],
+    additionalResources: {
+      title: "We've also prepared something for you",
+      description:
+        "As part of this invitation, we've shared a resource many product leaders find useful before attending.",
+      resource: {
+        mainIcon: "FileHeart",
+        actionIcon: "Download",
+        title: "The Product Leadership Playbook 2026",
+        subtitle:
+          "A curated guide covering emerging product leadership trends, AI transformation strategies, and modern product frameworks.",
+        buttonText: "Download the playbook",
+      },
+    },
+    formSection: {
+      title: "Reserve your seat",
+      submitButtonText: "Reserve your seat",
+      description: "Please fill in the form below to reserve your seat at the event.",
+      formId: "boost-registration-invitation",
+      layout: {
+        columns: 2,
+        gap: "md",
+      },
+      fields: [
         {
-          icon: "CircleCheck",
-          title: "Learn how leading product teams are navigating AI product transformation",
+          name: "firstName",
+          id: "field-firstName",
+          label: "First name",
+          type: "text",
+          required: false,
+          placeholder: "First name",
+          default: { value: "" },
+          ui: {
+            colSpan: 1,
+            variant: "outlined",
+            size: "md",
+          },
         },
         {
-          icon: "CircleCheck",
-          title: "Discover practical frameworks used by top product leaders",
+          name: "lastName",
+          id: "field-lastName",
+          label: "Last name",
+          type: "text",
+          required: false,
+          placeholder: "Last name",
+          default: { value: "" },
+          ui: {
+            colSpan: 1,
+            variant: "outlined",
+            size: "md",
+          },
         },
         {
-          icon: "CircleCheck",
-          title: "Hear real stories from companies building globally competitive products",
-        },
-        {
-          icon: "CircleCheck",
-          title: "Build relationships with experienced product leaders across industries",
+          name: "workEmail",
+          id: "field-workEmail",
+          label: "Work email",
+          type: "email",
+          required: true,
+          placeholder: "Work email",
+          default: { value: "" },
+          ui: {
+            colSpan: 2,
+            variant: "outlined",
+            size: "md",
+          },
         },
       ],
     },
-  ],
-  additionalResources: {
-    title: "We've also prepared something for you",
-    description:
-      "As part of this invitation, we've shared a resource many product leaders find useful before attending.",
-    resource: {
-      mainIcon: "FileHeart",
-      actionIcon: "Download",
-      title: "The Product Leadership Playbook 2026",
-      subtitle:
-        "A curated guide covering emerging product leadership trends, AI transformation strategies, and modern product frameworks.",
-      buttonText: "Download the playbook",
-    },
-  },
-  formSection: {
-    title: "Reserve your seat",
-    submitButtonText: "Reserve your seat",
-    description: "Please fill in the form below to reserve your seat at the event.",
-    formId: "boost-registration-invitation",
-    layout: {
-      columns: 2,
-      gap: "md",
-    },
-    fields: [
-      {
-        name: "firstName",
-        id: "field-firstName",
-        label: "First name",
-        type: "text",
-        required: false,
-        placeholder: "First name",
-        default: { value: "" },
-        ui: {
-          colSpan: 1,
-          variant: "outlined",
-          size: "md",
-        },
-      },
-      {
-        name: "lastName",
-        id: "field-lastName",
-        label: "Last name",
-        type: "text",
-        required: false,
-        placeholder: "Last name",
-        default: { value: "" },
-        ui: {
-          colSpan: 1,
-          variant: "outlined",
-          size: "md",
-        },
-      },
-      {
-        name: "workEmail",
-        id: "field-workEmail",
-        label: "Work email",
-        type: "email",
-        required: true,
-        placeholder: "Work email",
-        default: { value: "" },
-        ui: {
-          colSpan: 2,
-          variant: "outlined",
-          size: "md",
-        },
-      },
-    ],
   },
 };

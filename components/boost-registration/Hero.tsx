@@ -2,7 +2,7 @@ import Image from "next/image";
 import { fontBrittanySignature, fontRecoleta } from "@/utils/fonts";
 import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
 
-type HeroProps = GetBoostRegistrationInvitation["hero"];
+type HeroProps = GetBoostRegistrationInvitation["data"]["hero"];
 
 export function Hero({ avatarSrc, inviteeName, title, description }: HeroProps) {
   return (
