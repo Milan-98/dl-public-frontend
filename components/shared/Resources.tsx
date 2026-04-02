@@ -14,9 +14,18 @@ export function Resources({
   buttonText: string;
 }) {
   return (
-    <div className="flex gap-3 rounded-xl border border-[#F4EBFF] bg-[#FCFAFF] p-6">
-      <div className="h-fit rounded-xl bg-[#F4EBFF] p-3">
-        <MainIcon className="size-5 text-[#6941C6]" />
+    <div
+      className="flex gap-3 rounded-xl border p-6"
+      style={{
+        borderColor: "color-mix(in srgb, var(--theme-primary) 16%, white)",
+        backgroundColor: "color-mix(in srgb, var(--theme-primary) 6%, white)",
+      }}
+    >
+      <div
+        className="h-fit rounded-xl p-3"
+        style={{ backgroundColor: "color-mix(in srgb, var(--theme-primary) 16%, white)" }}
+      >
+        <MainIcon className="size-5 text-(--theme-primary)" />
       </div>
       <div>
         <div className="mb-1 text-sm font-medium text-[#181D27]">{title}</div>

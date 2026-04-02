@@ -21,6 +21,7 @@ export function BoostRegistrationInvitation() {
         {
           background: primary,
           "--theme-primary": primary,
+          "--theme-primary-soft": "color-mix(in srgb, var(--theme-primary) 20%, white)",
           "--theme-secondary": secondary,
         } as CSSProperties
       }

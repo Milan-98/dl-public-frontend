@@ -35,7 +35,7 @@ export function FormInput({
     "placeholder:text-[#717680]",
     error
       ? "border-[#F04438] focus:border-[#F04438] focus:ring-2 focus:ring-[#FEE4E2]"
-      : "border-[#D5D7DA] focus:border-[#155EEF] focus:ring-2 focus:ring-[#D1E9FF]",
+      : "border-[#D5D7DA] focus:border-(--theme-primary) focus:ring-1 focus:ring-(--theme-primary-soft)",
     className,
   ]
     .filter(Boolean)
@@ -43,7 +43,7 @@ export function FormInput({
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className=" text-sm font-medium text-[#414651] hidden">
+      <label htmlFor={id} className="hidden text-sm font-medium text-(--theme-secondary)">
         {label}
       </label>
       <input id={id} className={inputClassName} {...props} />
