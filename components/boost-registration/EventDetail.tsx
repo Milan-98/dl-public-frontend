@@ -1,10 +1,8 @@
 import { EventDetailCard } from "./EventDetailCard";
 import { getLucideIcon } from "@/utils/lucideIcon";
-import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
+import type { EventDetail1Props } from "./types";
 
-type EventDetailProps = GetBoostRegistrationInvitation["data"]["eventDetail"];
-
-export function EventDetail({ title, items }: EventDetailProps) {
+export function EventDetail({ title, items }: EventDetail1Props) {
   return (
     <div>
       <div className="mb-6 text-lg font-medium">{title}</div>

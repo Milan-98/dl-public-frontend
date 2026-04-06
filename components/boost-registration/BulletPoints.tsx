@@ -1,14 +1,11 @@
 import { Bullets } from "../shared/Bullets";
 import { getLucideIcon } from "@/utils/lucideIcon";
-import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
+import type { BulletPoints1Props } from "./types";
 
 export function BulletPoints({
   bulletPoints,
   title,
-}: {
-  bulletPoints: GetBoostRegistrationInvitation["data"]["bulletSections"][number]["bulletPoints"];
-  title: GetBoostRegistrationInvitation["data"]["bulletSections"][number]["title"];
-}) {
+}: BulletPoints1Props) {
   return (
     <div>
       <div className="mb-6 text-lg font-medium text-[#181D27]">{title}</div>

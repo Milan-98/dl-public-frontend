@@ -1,13 +1,11 @@
 import Image from "next/image";
-import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
-
-type SocialProofProps = GetBoostRegistrationInvitation["data"]["socialProof"];
+import type { SocialProof1Props } from "./types";
 
 export function SocialProof({
   title,
   avatarSrcs,
   description,
-}: SocialProofProps) {
+}: SocialProof1Props) {
   const maxVisibleAvatars = 5;
   const visibleAvatars = avatarSrcs.slice(0, maxVisibleAvatars).map((src) => ({ src, key: src }));
   const remainingCount = Math.max(avatarSrcs.length - maxVisibleAvatars, 0);

@@ -1,6 +1,8 @@
 //boost registration
 export { EventDetail } from "./EventDetail";
-export { Hero } from "./Hero";
+export { Hero1 } from "../shared/hero/Hero1";
+export { HeroRenderer } from "../shared/hero/registry";
+export { InvitationBlockRenderer } from "./registry";
 export { SocialProof } from "./SocialProof";
 export { Divider } from "./Divider";
 export { VideoSection } from "./VideoSection";

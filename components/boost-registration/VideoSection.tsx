@@ -1,9 +1,7 @@
 import { VideoPlayer } from "../shared/VideoPlayer";
-import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
+import type { VideoSection1Props } from "./types";
 
-type VideoSectionProps = GetBoostRegistrationInvitation["data"]["videoSection"];
-
-export function VideoSection({ title, description }: VideoSectionProps) {
+export function VideoSection({ title, description }: VideoSection1Props) {
   return (
     <div>
       <div className="mb-2 text-lg font-medium text-[#181D27]">{title}</div>

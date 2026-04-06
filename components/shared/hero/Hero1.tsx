@@ -1,10 +1,8 @@
 import Image from "next/image";
 import { fontBrittanySignature, fontRecoleta } from "@/utils/fonts";
-import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
+import type { Hero1Props } from "./registry/types";
 
-type HeroProps = GetBoostRegistrationInvitation["data"]["hero"];
-
-export function Hero({ avatarSrc, inviteeName, title, description }: HeroProps) {
+export function Hero1({ avatarSrc, inviteeName, title, description }: Hero1Props) {
   return (
     <div>
       {/* profile picture */}

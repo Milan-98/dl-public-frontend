@@ -1,10 +1,8 @@
 import { Resources } from "../shared/Resources";
 import { getLucideIcon } from "@/utils/lucideIcon";
-import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
+import type { AdditionalResources1Props } from "./types";
 
-type AdditionalResourcesProps = GetBoostRegistrationInvitation["data"]["additionalResources"];
-
-export function AdditionalResources({ title, description, resource }: AdditionalResourcesProps) {
+export function AdditionalResources({ title, description, resource }: AdditionalResources1Props) {
   return (
     <div>
       <div className="mb-2 text-lg font-medium text-[#181D27]">{title}</div>

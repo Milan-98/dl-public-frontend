@@ -1,7 +1,5 @@
 import { Form } from "../shared/form/Form";
-import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
-
-type FormSectionProps = GetBoostRegistrationInvitation["data"]["formSection"];
+import type { FormSection1Props } from "./types";
 
 export function FormSection({
   title,
@@ -10,7 +8,7 @@ export function FormSection({
   formId,
   layout,
   fields,
-}: FormSectionProps) {
+}: FormSection1Props) {
   return (
     <div>
       <div className="mb-6 text-lg font-medium text-[#181D27]">{title}</div>
