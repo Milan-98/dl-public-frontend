@@ -1,4 +1,4 @@
-import { Form } from "../shared/Form/Form";
+import { Form } from "../shared/form/Form";
 import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
 
 type FormSectionProps = GetBoostRegistrationInvitation["data"]["formSection"];

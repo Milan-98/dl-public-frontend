@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes } from "react";
 
-type FormInputProps = {
+type InputProps = {
   id: string;
   label: string;
   error?: string;
@@ -14,7 +14,7 @@ const sizeClassMap = {
   lg: "px-4 py-3 text-base",
 } as const;
 
-export function FormInput({
+export function Input({
   id,
   label,
   error,
@@ -22,7 +22,7 @@ export function FormInput({
   size = "md",
   className,
   ...props
-}: FormInputProps) {
+}: InputProps) {
   const variantClass =
     variant === "outlined"
       ? "border bg-white"

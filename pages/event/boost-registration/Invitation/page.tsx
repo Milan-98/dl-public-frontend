@@ -9,11 +9,15 @@ import {
   FormSection,
 } from "@/components/boost-registration";
 import { Fragment, type CSSProperties } from "react";
-import { getBoostRegistrationInvitation } from "./data";
+import { GetBoostRegistrationInvitation } from ".";
 
-export function BoostRegistrationInvitation() {
-  const invitationData = getBoostRegistrationInvitation.data;
-  const { primary, secondary } = invitationData.theme;
+export function BoostRegistrationInvitation({
+  surfaceData,
+}: {
+  surfaceData: GetBoostRegistrationInvitation;
+}) {
+  const data = surfaceData.data;
+  const { primary, secondary } = data.theme;
 
   return (
     <div
@@ -27,26 +31,26 @@ export function BoostRegistrationInvitation() {
       }
     >
       {/* Invitation Header */}
-      <div className="text-center text-base text-(--theme-secondary)">{invitationData.HeadText}</div>
+      <div className="text-center text-base text-(--theme-secondary)">{data.HeadText}</div>
       {/* Main Section */}
       <div className="mx-auto min-h-screen w-[90%] max-w-[634px] rounded-xl border border-[#E9EAEB] bg-white p-5 shadow-sm sm:p-12">
-        <Hero {...invitationData.hero} />
+        <Hero {...data.hero} />
         <Divider />
-        <SocialProof {...invitationData.socialProof} />
+        <SocialProof {...data.socialProof} />
         <Divider />
-        <EventDetail {...invitationData.eventDetail} />
+        <EventDetail {...data.eventDetail} />
         <Divider />
-        <VideoSection {...invitationData.videoSection} />
+        <VideoSection {...data.videoSection} />
         <Divider />
-        {invitationData.bulletSections.map((bulletSection) => (
+        {data.bulletSections.map((bulletSection) => (
           <Fragment key={bulletSection.title}>
             <BulletPoints bulletPoints={bulletSection.bulletPoints} title={bulletSection.title} />
             <Divider />
           </Fragment>
         ))}
-        <AdditionalResources {...invitationData.additionalResources} />
+        <AdditionalResources {...data.additionalResources} />
         <Divider />
-        <FormSection {...invitationData.formSection} />
+        <FormSection {...data.formSection} />
         <Divider />
       </div>
     </div>

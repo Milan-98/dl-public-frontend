@@ -5,7 +5,8 @@ import { useMemo } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { createFormSchema } from "./schema";
 import { submitForm, type FormSubmissionPayload } from "./submit";
-import { FormInput } from "./FormInput";
+import { Input } from "./Input";
+import { Button } from "../Button";
 import type { FormFieldConfig, FormLayoutConfig, FormValues } from "./types";
 
 type FormProps = {
@@ -58,7 +59,7 @@ export function Form({ submitButtonText, formId, layout, fields, submitHandler }
       <div className={["grid", columnClassMap[layout.columns], gapClassMap[layout.gap]].join(" ")}>
         {fields.map((field) => (
           <div key={field.name} className={colSpanClassMap[field.ui.colSpan]}>
-            <FormInput
+            <Input
               id={field.id}
               type={field.type}
               label={field.label}
@@ -73,14 +74,14 @@ export function Form({ submitButtonText, formId, layout, fields, submitHandler }
         ))}
       </div>
 
-      <button
+      <Button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex w-full cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm transition duration-200 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full cursor-pointer rounded-lg px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm hover:opacity-90"
         style={{ backgroundColor: "var(--theme-primary)" }}
       >
         {submitButtonText}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -1,4 +1,4 @@
-import type { FormFieldConfig, FormLayoutConfig } from "@/components/shared/Form/types";
+import type { FormFieldConfig, FormLayoutConfig } from "@/components/shared/form/types";
 import type { PageEnvelope, PageTheme } from "@/pages/shared/types";
 
 type InvitationPageData = {
