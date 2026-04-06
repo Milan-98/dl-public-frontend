@@ -3,7 +3,7 @@ import {
   InvitationBlockRenderer,
 } from "@/components/boost-registration";
 import { Fragment, type CSSProperties } from "react";
-import { GetBoostRegistrationInvitation } from ".";
+import type { GetBoostRegistrationInvitation } from ".";
 
 export function BoostRegistrationInvitation({
   surfaceData,

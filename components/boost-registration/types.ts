@@ -1,20 +1,11 @@
 import type { FormFieldConfig, FormLayoutConfig } from "../shared/form/types";
 import type { HeroComponentPropsMap } from "../shared/hero/registry/types";
+import type { InfoItem1Props } from "../shared/info-items/registry/types";
 
 export type SocialProof1Props = {
   title: string;
   avatarSrcs: string[];
   description: string;
-};
-
-export type EventDetail1Props = {
-  title: string;
-  items: {
-    icon: string;
-    title: string;
-    subtitle: string;
-    link?: string;
-  }[];
 };
 
 export type VideoSection1Props = {
@@ -53,8 +44,8 @@ export type FormSection1Props = {
 
 export type InvitationBlockPropsMap = {
   hero1: HeroComponentPropsMap["hero1"];
+  infoItem1: InfoItem1Props;
   socialProof1: SocialProof1Props;
-  eventDetail1: EventDetail1Props;
   videoSection1: VideoSection1Props;
   bulletPoints1: BulletPoints1Props;
   additionalResources1: AdditionalResources1Props;

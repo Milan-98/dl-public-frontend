@@ -50,7 +50,7 @@ export const getBoostRegistrationInvitation: GetBoostRegistrationInvitation = {
       },
       {
         id: "event-detail-primary",
-        type: "eventDetail1",
+        type: "infoItem1",
         props: {
           title: "Event details at a glance",
           items: [

@@ -1,5 +1,4 @@
 //boost registration
-export { EventDetail } from "./EventDetail";
 export { Hero1 } from "../shared/hero/Hero1";
 export { HeroRenderer } from "../shared/hero/registry";
 export { InvitationBlockRenderer } from "./registry";

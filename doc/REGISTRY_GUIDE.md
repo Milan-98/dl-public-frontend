@@ -4,6 +4,7 @@ Flow:
 `data.blocks[] -> InvitationBlockRenderer -> BLOCK_COMPONENTS[type] -> component`
 
 Each block looks like:
+
 ```ts
 { id: "hero-secondary", type: "hero2", props: { ... } }
 ```
@@ -26,6 +27,7 @@ Each block looks like:
    - add block: `{ id, type: "hero2", props: { ... } }`
 
 Rules:
+
 - keep `type` string exact in all files
 - use unique block `id`
 - `blocks[]` order = render order
