@@ -1,11 +1,11 @@
 "use client";
 
-import { BoostRegistrationInvitation } from "@/pages/event";
+import { SurfaceRenderer } from "@/registry";
 import { SurfaceDataProvider, useSurfaceData } from "@/providers/postMessageDataProvider";
 
 function DelightViewContent() {
-  const { boostRegistrationInvitation } = useSurfaceData();
-  return <BoostRegistrationInvitation surfaceData={boostRegistrationInvitation} />;
+  const { surface } = useSurfaceData();
+  return <SurfaceRenderer surface={surface} />;
 }
 
 export default function DelightView() {

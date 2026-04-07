@@ -14,8 +14,8 @@ export const data = {
     },
     blocks: [
       {
-        id: "hero-primary",
-        type: "hero1",
+        id: "header-primary",
+        type: "header1",
         enabled: true,
         order: 10,
         props: {
@@ -63,7 +63,7 @@ export const data = {
       },
       {
         id: "event-detail-primary",
-        type: "infoItem1",
+        type: "eventDetails1",
         enabled: true,
         order: 30,
         props: {
@@ -120,7 +120,7 @@ export const data = {
       },
       {
         id: "bullet-why-attend",
-        type: "bulletPoints1",
+        type: "bulletSection1",
         enabled: true,
         order: 50,
         props: {
@@ -154,7 +154,7 @@ export const data = {
       },
       {
         id: "bullet-what-youll-experience",
-        type: "bulletPoints1",
+        type: "bulletSection1",
         enabled: true,
         order: 60,
         props: {
@@ -188,7 +188,7 @@ export const data = {
       },
       {
         id: "resources-primary",
-        type: "additionalResources1",
+        type: "resourceSection1",
         enabled: true,
         order: 70,
         props: {

@@ -1,8 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { getBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation/data";
-import type { GetBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation";
+import { data as defaultSurfaceData } from "@/app/data";
 
 const PARENT_ORIGIN = process.env.NEXT_PUBLIC_SURFACE_PARENT_ORIGIN?.trim() || null;
 const ALLOWED_ORIGINS = (process.env.NEXT_PUBLIC_SURFACE_ALLOWED_ORIGINS ?? "")
@@ -17,33 +16,13 @@ const READY_RETRY_MS = 500;
 const READY_MAX_ATTEMPTS = 20;
 
 type SurfaceDataContextValue = {
-  boostRegistrationInvitation: GetBoostRegistrationInvitation;
+  surface: unknown;
 };
 
 const SurfaceDataContext = createContext<SurfaceDataContextValue | null>(null);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
-}
-
-function isInvitationEnvelope(value: unknown): value is GetBoostRegistrationInvitation {
-  if (!isRecord(value)) return false;
-
-  const maybeEnvelope = value as Partial<GetBoostRegistrationInvitation>;
-  const theme = maybeEnvelope.data?.theme;
-  const meta = maybeEnvelope.meta;
-
-  return Boolean(
-    meta &&
-    typeof meta.id === "string" &&
-    typeof meta.version === "number" &&
-    typeof meta.title === "string" &&
-    maybeEnvelope.data &&
-    theme &&
-    typeof theme.primary === "string" &&
-    typeof theme.secondary === "string" &&
-    typeof maybeEnvelope.data.headText === "string"
-  );
 }
 
 function isAllowedOrigin(origin: string) {
@@ -53,8 +32,7 @@ function isAllowedOrigin(origin: string) {
 }
 
 export function SurfaceDataProvider({ children }: { children: ReactNode }) {
-  const [boostRegistrationInvitation, setBoostRegistrationInvitation] =
-    useState<GetBoostRegistrationInvitation>(getBoostRegistrationInvitation);
+  const [surface, setSurface] = useState<unknown>(defaultSurfaceData);
   const lastRevisionRef = useRef(-1);
   const trustedOriginRef = useRef<string | null>(PARENT_ORIGIN);
   const hasReceivedPayloadRef = useRef(false);
@@ -81,12 +59,12 @@ export function SurfaceDataProvider({ children }: { children: ReactNode }) {
 
       const messageData = isRecord(event.data) ? event.data : null;
       if (!messageData || messageData.type !== MESSAGE_TYPE) return;
-      if (!isInvitationEnvelope(messageData.payload)) return;
+      if (!isRecord(messageData.payload)) return;
 
       const revision = typeof messageData.revision === "number" ? messageData.revision : 0;
       if (revision <= lastRevisionRef.current) return;
 
-      setBoostRegistrationInvitation(messageData.payload);
+      setSurface(messageData.payload);
       lastRevisionRef.current = revision;
       hasReceivedPayloadRef.current = true;
       trustedOriginRef.current = event.origin;
@@ -122,7 +100,7 @@ export function SurfaceDataProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <SurfaceDataContext.Provider value={{ boostRegistrationInvitation }}>
+    <SurfaceDataContext.Provider value={{ surface }}>
       {children}
     </SurfaceDataContext.Provider>
   );
