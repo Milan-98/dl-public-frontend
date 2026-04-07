@@ -1,11 +1,6 @@
-import { BoostRegistrationInvitation } from "@/pages/event";
-import { getBoostRegistrationInvitation } from "@/pages/event/boost-registration/Invitation/data";
+import { data } from "@/app/data";
+import { SurfaceRenderer } from "@/registry";
 
 export default function Home() {
-  return (
-    <>
-      {/* Boost Registration */}
-      <BoostRegistrationInvitation surfaceData={getBoostRegistrationInvitation} />
-    </>
-  );
+  return <SurfaceRenderer surface={data} />;
 }

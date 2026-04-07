@@ -1,6 +1,9 @@
 import Image from "next/image";
-import type { SocialProof1Props } from "./types";
-
+export type SocialProof1Props = {
+    title: string;
+    avatarSrcs: string[];
+    description: string;
+  };
 export function SocialProof({
   title,
   avatarSrcs,
