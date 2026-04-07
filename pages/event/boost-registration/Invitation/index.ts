@@ -3,7 +3,7 @@ import type { PageEnvelope, PageTheme } from "@/pages/shared/types";
 
 type InvitationPageData = {
   theme: PageTheme;
-  HeadText: string;
+  headText: string;
   blocks: InvitationBlock[];
 };
 

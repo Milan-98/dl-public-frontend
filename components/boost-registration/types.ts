@@ -58,6 +58,8 @@ export type InvitationBlock = {
   [K in InvitationBlockType]: {
     id: string;
     type: K;
+    enabled?: boolean;
+    order?: number;
     props: InvitationBlockPropsMap[K];
   };
 }[InvitationBlockType];

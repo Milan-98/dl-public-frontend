@@ -12,6 +12,16 @@ export function BoostRegistrationInvitation({
 }) {
   const data = surfaceData.data;
   const { primary, secondary } = data.theme;
+  const enabledBlocks = data.blocks
+    .map((block, index) => ({ block, index }))
+    .filter(({ block }) => block.enabled !== false)
+    .sort((a, b) => {
+      const aOrder = a.block.order ?? a.index;
+      const bOrder = b.block.order ?? b.index;
+      if (aOrder !== bOrder) return aOrder - bOrder;
+      return a.index - b.index;
+    })
+    .map(({ block }) => block);
 
   return (
     <div
@@ -25,13 +35,13 @@ export function BoostRegistrationInvitation({
       }
     >
       {/* Invitation Header */}
-      <div className="text-center text-base text-(--theme-secondary)">{data.HeadText}</div>
+      <div className="text-center text-base text-(--theme-secondary)">{data.headText}</div>
       {/* Main Section */}
       <div className="mx-auto min-h-screen w-[90%] max-w-[634px] rounded-xl border border-[#E9EAEB] bg-white p-5 shadow-sm sm:p-12">
-        {data.blocks.map((block) => (
+        {enabledBlocks.map((block, index) => (
           <Fragment key={block.id}>
             <InvitationBlockRenderer block={block} />
-            <Divider />
+            {index < enabledBlocks.length - 1 && <Divider />}
           </Fragment>
         ))}
       </div>
