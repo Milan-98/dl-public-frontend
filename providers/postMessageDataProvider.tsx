@@ -42,7 +42,7 @@ function isInvitationEnvelope(value: unknown): value is GetBoostRegistrationInvi
     theme &&
     typeof theme.primary === "string" &&
     typeof theme.secondary === "string" &&
-    typeof maybeEnvelope.data.HeadText === "string"
+    typeof maybeEnvelope.data.headText === "string"
   );
 }
 
