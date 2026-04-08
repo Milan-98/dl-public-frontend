@@ -38,7 +38,7 @@ export const data = {
         order: 3,
         props: {
           sectionTitle: "Add this event to your calendar",
-          MainIcon: "CalendarIcon",
+          mainIcon: "CalendarIcon",
           title: "Product Leaders Forum Bangalore 2026",
           time: "June 14–15, 2026",
           location: "The Leela Palace, Bangalore",

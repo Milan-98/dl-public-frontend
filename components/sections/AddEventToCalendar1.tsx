@@ -3,7 +3,7 @@ import { getLucideIcon } from "@/utils/lucideIcon";
 import { AddToCalendar } from "../shared/AddToCalender";
 
 export type AddEventToCalendar1Props = {
-  MainIcon: string;
+  mainIcon: string;
   sectionTitle: string;
   title: string;
   time: string;
@@ -15,7 +15,7 @@ export type AddEventToCalendar1Props = {
 
 export function AddEventToCalendar1({
   sectionTitle,
-  MainIcon,
+  mainIcon,
   title,
   time,
   location,
@@ -27,7 +27,7 @@ export function AddEventToCalendar1({
     <div>
       <div className="mb-6 text-lg font-medium">{sectionTitle}</div>
       <AddToCalendar
-        MainIcon={getLucideIcon(MainIcon) as LucideIcon}
+        MainIcon={getLucideIcon(mainIcon) as LucideIcon}
         title={title}
         time={time}
         location={location}
