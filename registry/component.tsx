@@ -8,6 +8,9 @@ import { SocialProof1 } from "@/components/sections/SocialProof1";
 import { VideoSection1 } from "@/components/sections/VideoSection1";
 import type { BlockComponentMap } from "./types";
 import { Divider1 } from "@/components/sections/Divider1";
+import { Footer1 } from "@/components/footer/Footer1";
+import { Header2 } from "@/components/header/Header2";
+import { AddEventToCalendar1 } from "@/components/sections/AddEventToCalendar1";
 
 const BLOCK_COMPONENTS: BlockComponentMap = {
   header1: Header1 as ComponentType<Record<string, unknown>>,
@@ -18,6 +21,9 @@ const BLOCK_COMPONENTS: BlockComponentMap = {
   resourceSection1: ResourceSection1 as ComponentType<Record<string, unknown>>,
   formSection1: FormSection1 as ComponentType<Record<string, unknown>>,
   divider1: Divider1 as ComponentType<Record<string, unknown>>,
+  footer1: Footer1 as ComponentType<Record<string, unknown>>,
+  header2: Header2 as ComponentType<Record<string, unknown>>,
+  addEventToCalendar1: AddEventToCalendar1 as ComponentType<Record<string, unknown>>,
 };
 
 export function resolveBlockComponent(type: string) {

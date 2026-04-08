@@ -275,6 +275,24 @@ export const data = {
           ],
         },
       },
+      {
+        id: "divider-7",
+        type: "divider1",
+        enabled: true,
+        order: 80,
+        props: {},
+      },
+    {
+      id: "footer-primary",
+      type: "footer1",
+      enabled: true,
+      order: 85,
+      props: {
+        title: "Can't attend this time?",
+        description: "You can still help someone from your team attend.",
+        buttonText: "Recommend a friend",
+      },
+    },
     ],
   },
 };
