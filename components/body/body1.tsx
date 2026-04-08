@@ -16,7 +16,7 @@ export function Body1({
   titleText,
 }: Body1Props) {
   return (
-    <div
+    <div className="py-3"
       style={
         {
           background,
@@ -26,7 +26,7 @@ export function Body1({
         } as CSSProperties
       }
     >
-      {titleText && <div className="text-center text-base text-(--theme-secondary)">{titleText}</div>}
+      {titleText && <div className="text-center text-base text-(--theme-secondary) pb-3">{titleText}</div>}
       <div className="mx-auto min-h-screen w-[90%] max-w-[634px] rounded-xl border border-[#E9EAEB] bg-white p-5 shadow-sm sm:p-12">
         {children}
       </div>

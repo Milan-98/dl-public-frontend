@@ -39,7 +39,7 @@ export function EventDetails1({ title, items }: EventDetails1Props) {
   return (
     <div>
       <div className="mb-6 text-lg font-medium">{title}</div>
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid sm:grid-cols-2 gap-6">
         {items.map((item, index) => (
           <EventDetailsCard1 key={`${item.title}-${index}`} {...item} />
         ))}
