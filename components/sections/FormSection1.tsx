@@ -3,7 +3,7 @@ import { FormFieldConfig, FormLayoutConfig } from "../shared/form/types";
 
 export type FormSection1Props = {
   title: string;
-  submitButtonText: string;
+  submitButtonText?: string;
   description: string;
   formId: string;
   layout: FormLayoutConfig;
@@ -20,7 +20,7 @@ export function FormSection1({
   return (
     <div>
       <div className="mb-6 text-lg font-medium text-[#181D27]">{title}</div>
-      <Form submitButtonText={submitButtonText} formId={formId} layout={layout} fields={fields} />
+      <Form submitButtonText={submitButtonText ?? "Submit"} formId={formId} layout={layout} fields={fields} />
       <div className="mt-4 text-center text-sm text-[#414651]">{description}</div>
     </div>
   );

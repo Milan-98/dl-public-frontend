@@ -1,8 +1,6 @@
-export type FormValues = {
-  firstName: string;
-  lastName: string;
-  workEmail: string;
-};
+export type FormFieldName = "firstName" | "lastName" | "workEmail";
+
+export type FormValues = Partial<Record<FormFieldName, string>>;
 
 export type FormLayoutConfig = {
   columns: 1 | 2;
@@ -10,8 +8,9 @@ export type FormLayoutConfig = {
 };
 
 export type FormFieldConfig = {
-  name: keyof FormValues;
+  name: FormFieldName;
   id: string;
+  enabled?: boolean;
   label: string;
   type: "text" | "email";
   required: boolean;

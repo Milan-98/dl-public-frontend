@@ -230,6 +230,7 @@ export const data = {
             {
               name: "firstName",
               id: "field-firstName",
+              enabled: true,
               label: "First name",
               type: "text",
               required: false,
@@ -244,6 +245,7 @@ export const data = {
             {
               name: "lastName",
               id: "field-lastName",
+              enabled: true,
               label: "Last name",
               type: "text",
               required: false,
@@ -258,6 +260,7 @@ export const data = {
             {
               name: "workEmail",
               id: "field-workEmail",
+              enabled: true,
               label: "Work email",
               type: "email",
               required: true,

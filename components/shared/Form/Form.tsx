@@ -10,7 +10,7 @@ import { Button } from "../Button";
 import type { FormFieldConfig, FormLayoutConfig, FormValues } from "./types";
 
 type FormProps = {
-  submitButtonText: string;
+  submitButtonText?: string;
   formId: string;
   layout: FormLayoutConfig;
   fields: FormFieldConfig[];
@@ -34,7 +34,8 @@ const colSpanClassMap = {
 } as const;
 
 export function Form({ submitButtonText, formId, layout, fields, submitHandler }: FormProps) {
-  const formSchema = useMemo(() => createFormSchema(fields), [fields]);
+  const enabledFields = useMemo(() => fields.filter((field) => field.enabled !== false), [fields]);
+  const formSchema = useMemo(() => createFormSchema(enabledFields), [enabledFields]);
 
   const {
     register,
@@ -43,21 +44,26 @@ export function Form({ submitButtonText, formId, layout, fields, submitHandler }
     reset,
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema) as Resolver<FormValues>,
-    defaultValues: fields.reduce((acc, field) => {
+    defaultValues: enabledFields.reduce((acc, field) => {
       acc[field.name] = field.default.value;
       return acc;
     }, {} as FormValues),
   });
 
   const onSubmit = async (values: FormValues) => {
-    await submitForm({ formId, values, submitHandler });
+    const filteredValues = enabledFields.reduce((acc, field) => {
+      acc[field.name] = values[field.name] ?? "";
+      return acc;
+    }, {} as FormValues);
+
+    await submitForm({ formId, values: filteredValues, submitHandler });
     reset();
   };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className={["grid", columnClassMap[layout.columns], gapClassMap[layout.gap]].join(" ")}>
-        {fields.map((field) => (
+        {enabledFields.map((field) => (
           <div key={field.name} className={colSpanClassMap[field.ui.colSpan]}>
             <Input
               id={field.id}
@@ -80,7 +86,7 @@ export function Form({ submitButtonText, formId, layout, fields, submitHandler }
         className="w-full cursor-pointer rounded-lg px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm hover:opacity-90"
         style={{ backgroundColor: "var(--theme-primary)" }}
       >
-        {submitButtonText}
+        {submitButtonText ?? "Submit"}
       </Button>
     </form>
   );

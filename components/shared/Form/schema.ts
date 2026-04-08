@@ -43,6 +43,9 @@ function getFieldSchema(field: FormFieldConfig) {
 export function createFormSchema(fields: FormFieldConfig[]) {
   const shape = {} as Record<keyof FormValues, z.ZodTypeAny>;
   fields.forEach((field) => {
+    if (field.enabled === false) {
+      return;
+    }
     shape[field.name] = getFieldSchema(field);
   });
 
