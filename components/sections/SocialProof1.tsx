@@ -7,17 +7,17 @@ export type SocialProof1Props = {
 };
 export function SocialProof1({ title, avatarSrcs, description }: SocialProof1Props) {
   const maxVisibleAvatars = 5;
-  const visibleAvatars = avatarSrcs.slice(0, maxVisibleAvatars).map((src) => ({ src, key: src }));
+  const visibleAvatars = avatarSrcs.slice(0, maxVisibleAvatars);
   const remainingCount = Math.max(avatarSrcs.length - maxVisibleAvatars, 0);
 
   return (
     <div className="space-y-6">
       <div className="text-lg font-medium">{title}</div>
       <div className="flex">
-        {visibleAvatars.map((avatar, index) => (
+        {visibleAvatars.map((avatarSrc, index) => (
           <Image
-            key={avatar.key}
-            src={avatar.src}
+            key={`${avatarSrc}-${index}`}
+            src={avatarSrc}
             alt={`Avatar ${index + 1}`}
             width={40}
             height={40}
