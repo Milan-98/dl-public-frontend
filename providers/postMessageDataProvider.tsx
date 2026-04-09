@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { data as defaultSurfaceData } from "@/app/data";
+import { data as defaultSurfaceData } from "@/app/data2";
 
 const PARENT_ORIGIN = process.env.NEXT_PUBLIC_SURFACE_PARENT_ORIGIN?.trim() || null;
 const ALLOWED_ORIGINS = (process.env.NEXT_PUBLIC_SURFACE_ALLOWED_ORIGINS ?? "")

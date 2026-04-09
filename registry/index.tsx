@@ -1,27 +1,43 @@
 import type { SurfaceData } from "./types";
 import { renderWithinBody } from "./body";
 import { resolveBlockComponent } from "./component";
-import { getRenderableBlocks, normalizeSurfaceData } from "./utils";
+import {
+  getRenderableBlocks,
+  getRenderableScreens,
+  normalizeSurfaceData,
+  resolveActiveScreen,
+} from "./utils";
 
 export { renderWithinBody } from "./body";
 export { resolveBlockComponent } from "./component";
-export { getRenderableBlocks } from "./utils";
-export type { SurfaceData, SurfaceBlock, SurfaceTheme } from "./types";
+export { getRenderableBlocks, getRenderableScreens, resolveActiveScreen } from "./utils";
+export type { SurfaceData, SurfaceBlock, SurfaceTheme, SurfaceScreen } from "./types";
 
 export function SurfaceRenderer({ surface }: { surface: unknown }) {
   const normalizedSurface: SurfaceData = normalizeSurfaceData(surface);
-  const { theme, blocks } = normalizedSurface.data;
-  const enabledBlocks = getRenderableBlocks(blocks);
+  const { screens, activeScreenId } = normalizedSurface.data;
+  const renderableScreens = getRenderableScreens(screens);
+  const activeScreen = resolveActiveScreen(renderableScreens, activeScreenId);
+  if (!activeScreen) return null;
 
   return renderWithinBody({
-    bodyBlock: theme.bodyBlock,
-    primary: theme.primary,
-    secondary: theme.secondary,
-    titleText: theme.titleText,
-    children: enabledBlocks.map((block) => {
-      const Component = resolveBlockComponent(block.type);
-      if (!Component) return null;
-      return <Component key={block.id} {...(block.props ?? {})} />;
+    bodyBlock: activeScreen.theme.bodyBlock,
+    primary: activeScreen.theme.primary,
+    secondary: activeScreen.theme.secondary,
+    titleText: activeScreen.theme.titleText,
+    children: renderableScreens.map((screen) => {
+      const isActive = screen.id === activeScreen.id;
+      const enabledBlocks = getRenderableBlocks(screen.blocks);
+
+      return (
+        <section key={screen.id} hidden={!isActive} aria-hidden={!isActive}>
+          {enabledBlocks.map((block) => {
+            const Component = resolveBlockComponent(block.type);
+            if (!Component) return null;
+            return <Component key={`${screen.id}:${block.id}`} {...(block.props ?? {})} />;
+          })}
+        </section>
+      );
     }),
   });
 }

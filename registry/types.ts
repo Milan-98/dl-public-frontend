@@ -15,10 +15,18 @@ export type SurfaceBlock = {
   props?: Record<string, unknown>;
 };
 
+export type SurfaceScreen = {
+  id: string;
+  enabled?: boolean;
+  order?: number;
+  theme: SurfaceTheme;
+  blocks: SurfaceBlock[];
+};
+
 export type SurfaceData = {
   data: {
-    theme: SurfaceTheme;
-    blocks: SurfaceBlock[];
+    activeScreenId?: string;
+    screens: SurfaceScreen[];
   };
 };
 
