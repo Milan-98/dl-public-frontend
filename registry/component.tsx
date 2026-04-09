@@ -12,6 +12,7 @@ import { Footer1 } from "@/components/footer/Footer1";
 import { Header2 } from "@/components/header/Header2";
 import { AddEventToCalendar1 } from "@/components/sections/AddEventToCalendar1";
 import { Footer2 } from "@/components/footer/Footer2";
+import { InvitationSection1 } from "@/components/sections/InvitationSection1";
 
 const BLOCK_COMPONENTS: BlockComponentMap = {
   header1: Header1 as ComponentType<Record<string, unknown>>,
@@ -26,6 +27,7 @@ const BLOCK_COMPONENTS: BlockComponentMap = {
   header2: Header2 as ComponentType<Record<string, unknown>>,
   addEventToCalendar1: AddEventToCalendar1 as ComponentType<Record<string, unknown>>,
   footer2: Footer2 as ComponentType<Record<string, unknown>>,
+  invitationSection1: InvitationSection1 as ComponentType<Record<string, unknown>>,
 };
 
 export function resolveBlockComponent(type: string) {

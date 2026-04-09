@@ -1,9 +1,11 @@
 import type { ComponentType } from "react";
 import { Body1 } from "@/components/body/body1";
+import { Body2 } from "@/components/body/body2";
 import type { BodyComponentProps, BodyRenderInput } from "./types";
 
 const BODY_COMPONENTS: Record<string, ComponentType<BodyComponentProps>> = {
   body1: Body1,
+  body2: Body2,
 };
 
 export function renderWithinBody({

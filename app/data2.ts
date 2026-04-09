@@ -6,7 +6,7 @@ export const data = {
     surfaceId: "boost-registration-invitation-success",
   },
   data: {
-    activeScreenId: "success-screen",
+    activeScreenId: "success-screen-2",
     screens: [
       {
         id: "success-screen",
@@ -140,6 +140,31 @@ export const data = {
               footertext: "For every successful referral, we plant a tree. 🌱",
             },
           },
+        ],
+      },
+      {
+        id: "success-screen-2",
+        enabled: true,
+        order: 2,
+        theme: {
+          primary: "#6941C6",
+          secondary: "#414651",
+          bodyBlock: "body2",
+        },
+        blocks: [
+            {
+                id: "invitation-section",
+                type: "invitationSection1",
+                enabled: true,
+                order: 1,
+                props: {
+                  avatarSrc: "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
+                  headlineText: "Venkatesh!",
+                  title: "A personal invitation, just for you thamma",
+                  description:
+                    "Aarav, your seat has been reserved for Product Leaders Forum Bangalore 2026.",
+                },
+              }
         ],
       },
     ],
