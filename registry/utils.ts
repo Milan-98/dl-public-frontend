@@ -46,13 +46,22 @@ function normalizeThemeOverride(input: unknown): Partial<SurfaceTheme> {
 
 function normalizeBlocks(input: unknown): SurfaceBlock[] {
   const sourceBlocks = Array.isArray(input) ? input : [];
-  return sourceBlocks.filter(isRecord).map((block, index) => ({
-    id: typeof block.id === "string" ? block.id : `block-${index}`,
-    type: typeof block.type === "string" ? block.type : "unknown",
-    enabled: typeof block.enabled === "boolean" ? block.enabled : true,
-    order: typeof block.order === "number" ? block.order : index,
-    props: isRecord(block.props) ? { ...block.props } : {},
-  }));
+  const usedIds = new Map<string, number>();
+
+  return sourceBlocks.filter(isRecord).map((block, index) => {
+    const baseId = typeof block.id === "string" ? block.id : `block-${index}`;
+    const seenCount = usedIds.get(baseId) ?? 0;
+    usedIds.set(baseId, seenCount + 1);
+    const id = seenCount === 0 ? baseId : `${baseId}-${seenCount + 1}`;
+
+    return {
+      id,
+      type: typeof block.type === "string" ? block.type : "unknown",
+      enabled: typeof block.enabled === "boolean" ? block.enabled : true,
+      order: typeof block.order === "number" ? block.order : index,
+      props: isRecord(block.props) ? { ...block.props } : {},
+    };
+  });
 }
 
 export function getRenderableScreens(screens: SurfaceScreen[]) {
