@@ -1,3 +1,4 @@
+import { renderPreviewMarkedText } from "@/registry/previewMarkedText";
 import { Resources } from "../shared/Resources";
 import { getLucideIcon } from "@/utils/lucideIcon";
 export type ResourceSection1Props = {
@@ -15,8 +16,8 @@ export type ResourceSection1Props = {
 export function ResourceSection1({ title, description, resource }: ResourceSection1Props) {
   return (
     <div>
-      <div className="mb-2 text-lg font-medium text-[#181D27]">{title}</div>
-      <div className="mb-6 text-sm text-[#414651]">{description}</div>
+      <div className="mb-2 text-lg font-medium text-[#181D27]">{renderPreviewMarkedText(title)}</div>
+      <div className="mb-6 text-sm text-[#414651]">{renderPreviewMarkedText(description)}</div>
       <Resources
         mainIcon={getLucideIcon(resource.mainIcon)}
         actionIcon={getLucideIcon(resource.actionIcon)}

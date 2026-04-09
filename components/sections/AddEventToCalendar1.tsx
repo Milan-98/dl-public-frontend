@@ -1,4 +1,5 @@
 import { LucideIcon } from "lucide-react";
+import { renderPreviewMarkedText } from "@/registry/previewMarkedText";
 import { getLucideIcon } from "@/utils/lucideIcon";
 import { AddToCalendar } from "../shared/AddToCalender";
 
@@ -25,7 +26,7 @@ export function AddEventToCalendar1({
 }: AddEventToCalendar1Props) {
   return (
     <div>
-      <div className="mb-6 text-lg font-medium">{sectionTitle}</div>
+      <div className="mb-6 text-lg font-medium">{renderPreviewMarkedText(sectionTitle)}</div>
       <AddToCalendar
         MainIcon={getLucideIcon(mainIcon) as LucideIcon}
         title={title}

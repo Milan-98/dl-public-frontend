@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { renderPreviewMarkedText } from "@/registry/previewMarkedText";
 import { getLucideIcon } from "@/utils/lucideIcon";
 export type EventDetailsCard1Props = {
     icon: string;
@@ -22,13 +23,13 @@ function EventDetailsCard1({ icon, title, subtitle, link }: EventDetailsCard1Pro
         <Icon className="size-5 text-[#717680]" />
       </div>
       <div>
-        <div className="text-sm uppercase text-[#535862]">{title}</div>
+        <div className="text-sm uppercase text-[#535862]">{renderPreviewMarkedText(title)}</div>
         {link ? (
           <Link href={link} className="text-sm font-medium text-(--theme-primary)" target="_blank">
-            {subtitle}
+            {renderPreviewMarkedText(subtitle)}
           </Link>
         ) : (
-          <div className="text-sm font-medium">{subtitle}</div>
+          <div className="text-sm font-medium">{renderPreviewMarkedText(subtitle)}</div>
         )}
       </div>
     </div>
@@ -38,7 +39,7 @@ function EventDetailsCard1({ icon, title, subtitle, link }: EventDetailsCard1Pro
 export function EventDetails1({ title, items }: EventDetails1Props) {
   return (
     <div>
-      <div className="mb-6 text-lg font-medium">{title}</div>
+      <div className="mb-6 text-lg font-medium">{renderPreviewMarkedText(title)}</div>
       <div className="grid sm:grid-cols-2 gap-6">
         {items.map((item, index) => (
           <EventDetailsCard1 key={`${item.title}-${index}`} {...item} />

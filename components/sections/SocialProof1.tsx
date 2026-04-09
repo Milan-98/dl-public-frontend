@@ -1,3 +1,4 @@
+import { renderPreviewMarkedText } from "@/registry/previewMarkedText";
 import Image from "next/image";
 
 export type SocialProof1Props = {
@@ -12,7 +13,7 @@ export function SocialProof1({ title, avatarSrcs, description }: SocialProof1Pro
 
   return (
     <div className="space-y-6">
-      <div className="text-lg font-medium">{title}</div>
+      <div className="text-lg font-medium">{renderPreviewMarkedText(title)}</div>
       <div className="flex">
         {visibleAvatars.map((avatarSrc, index) => (
           <Image
@@ -34,7 +35,7 @@ export function SocialProof1({ title, avatarSrcs, description }: SocialProof1Pro
           </div>
         )}
       </div>
-      <div className="text-sm text-[#414651]">{description}</div>
+      <div className="text-sm text-[#414651]">{renderPreviewMarkedText(description)}</div>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { renderPreviewMarkedText } from "@/registry/previewMarkedText";
 import { Bullets } from "../shared/Bullets";
 import { getLucideIcon } from "@/utils/lucideIcon";
 export type BulletSection1Props = {
@@ -14,7 +15,7 @@ export function BulletSection1({
 }: BulletSection1Props) {
   return (
     <div>
-      <div className="mb-6 text-lg font-medium text-[#181D27]">{title}</div>
+      <div className="mb-6 text-lg font-medium text-[#181D27]">{renderPreviewMarkedText(title)}</div>
       <div className="space-y-2">
         {bulletPoints.map((bulletPoint) => (
           <Bullets

@@ -1,4 +1,5 @@
 import { LucideIcon } from "lucide-react";
+import { renderPreviewMarkedText } from "@/registry/previewMarkedText";
 import { WhiteButton } from "../shared/buttons/WhiteButton";
 
 export type AddToCalendarProps = {
@@ -38,16 +39,16 @@ export function AddToCalendar({
           <MainIcon className="size-5 text-(--theme-primary)" />
         </div>
         <div>
-          <div className="mb-1 text-sm font-medium text-[#181D27]">{title}</div>
+          <div className="mb-1 text-sm font-medium text-[#181D27]">{renderPreviewMarkedText(title)}</div>
           <div className="text-sm text-[#414651]">
-            {time} · {location}
+            {renderPreviewMarkedText(time)} · {renderPreviewMarkedText(location)}
           </div>
         </div>
       </div>
       <div className="grid sm:grid-cols-3 gap-3">
-        <WhiteButton>{buttonText1}</WhiteButton>
-        <WhiteButton>{buttonText2}</WhiteButton>
-        <WhiteButton>{buttonText3}</WhiteButton>
+        <WhiteButton>{renderPreviewMarkedText(buttonText1)}</WhiteButton>
+        <WhiteButton>{renderPreviewMarkedText(buttonText2)}</WhiteButton>
+        <WhiteButton>{renderPreviewMarkedText(buttonText3)}</WhiteButton>
       </div>
     </div>
   );

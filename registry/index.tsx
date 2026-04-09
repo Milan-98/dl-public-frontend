@@ -19,6 +19,12 @@ export {
   type ApplySurfaceTemplateVariablesOptions,
   type TemplateVariableMode,
 } from "./templateVariables";
+export {
+  PREVIEW_MARK_END,
+  PREVIEW_MARK_START,
+  renderPreviewMarkedText,
+  stripPreviewMarks,
+} from "./previewMarkedText";
 export { getRenderableBlocks, getRenderableScreens, resolveActiveScreen } from "./utils";
 export type { SurfaceData, SurfaceBlock, SurfaceTheme, SurfaceScreen } from "./types";
 

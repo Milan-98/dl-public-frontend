@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo } from "react";
+import { renderPreviewMarkedText } from "@/registry/previewMarkedText";
 import { useForm, type Resolver } from "react-hook-form";
 import { createFormSchema } from "./schema";
 import { submitForm, type FormSubmissionPayload } from "./submit";
@@ -86,7 +87,7 @@ export function Form({ submitButtonText, formId, layout, fields, submitHandler }
         className="w-full cursor-pointer rounded-lg px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm hover:opacity-90"
         style={{ backgroundColor: "var(--theme-primary)" }}
       >
-        {submitButtonText ?? "Submit"}
+        {renderPreviewMarkedText(submitButtonText ?? "Submit")}
       </Button>
     </form>
   );

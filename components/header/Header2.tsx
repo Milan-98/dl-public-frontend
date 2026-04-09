@@ -1,3 +1,4 @@
+import { renderPreviewMarkedText } from "@/registry/previewMarkedText";
 import { fontBrittanySignature, fontRecoleta } from "@/utils/fonts";
 
 export type Header2Props = {
@@ -12,12 +13,12 @@ export function Header2({ title, description }: Header2Props) {
       <h1
         className={`${fontBrittanySignature.className} mb-6 py-6 text-center text-6xl text-(--theme-primary) sm:text-7xl`}
       >
-        {title}
+        {renderPreviewMarkedText(title)}
       </h1>
       <h2
         className={`${fontRecoleta.className} mb-4 text-center text-2xl text-[#181D27] sm:mb-6 sm:text-3xl`}
       >
-        {description}
+        {renderPreviewMarkedText(description)}
       </h2>
     </div>
   );

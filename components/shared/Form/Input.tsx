@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from "react";
+import { renderPreviewMarkedText } from "@/registry/previewMarkedText";
 
 type InputProps = {
   id: string;
@@ -44,7 +45,7 @@ export function Input({
   return (
     <div className="space-y-1.5">
       <label htmlFor={id} className="hidden text-sm font-medium text-(--theme-secondary)">
-        {label}
+        {renderPreviewMarkedText(label)}
       </label>
       <input id={id} className={inputClassName} {...props} />
       {error ? <p className="text-xs text-[#D92D20]">{error}</p> : null}

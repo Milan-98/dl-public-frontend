@@ -1,3 +1,5 @@
+import { PREVIEW_MARK_END, PREVIEW_MARK_START } from "./previewMarkedText";
+
 const UNSAFE_OBJECT_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const MAX_SUBSTITUTE_DEPTH = 64;
 
@@ -53,7 +55,11 @@ function buildSubstituter(variables: unknown, mode: TemplateVariableMode): (s: s
     s.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (full, name: string) => {
       const row = byName.get(name);
       if (!row) return full;
-      return resolveForMode(row, mode);
+      const resolved = resolveForMode(row, mode);
+      if (mode === "preview") {
+        return `${PREVIEW_MARK_START}${resolved}${PREVIEW_MARK_END}`;
+      }
+      return resolved;
     });
 }
 
