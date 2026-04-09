@@ -11,7 +11,7 @@ export function stripPreviewMarks(s: string): string {
 const MARKED_SEGMENT = /\uE000([^\uE001]*)\uE001/g;
 
 /**
- * Renders strings that may contain preview substitution markers as `<mark className="bg-yellow-500">`.
+ * Renders strings that may contain preview substitution markers as `<mark>` with preview highlight color.
  * Live payloads have no markers — returns the string unchanged.
  */
 export function renderPreviewMarkedText(s: string): ReactNode {
@@ -24,7 +24,7 @@ export function renderPreviewMarkedText(s: string): ReactNode {
   while ((m = re.exec(s)) !== null) {
     if (m.index > lastIndex) parts.push(s.slice(lastIndex, m.index));
     parts.push(
-      <mark key={`pv-${key++}`} className="bg-yellow-500">
+      <mark key={`pv-${key++}`} className="bg-[#FDFF32]">
         {m[1]}
       </mark>,
     );
