@@ -6,7 +6,7 @@ export const data = {
     surfaceId: "boost-registration-invitation-success",
   },
   data: {
-    activeScreenId: "boost-registration-invite-screen-3",
+    activeScreenId: "boost-registration-invite-screen-2",
     screens: [
       {
         id: "boost-registration-invite-screen-1",
@@ -26,7 +26,7 @@ export const data = {
             props: {
               avatarSrc:
                 "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
-              headlineText: "Aarav",
+              headlineText: "{{firstName}}",
               title: "You are invited to the Product Leaders Forum Bangalore 2026",
               description:
                 "A curated gathering of product leaders shaping the next decade of product innovation.",
@@ -53,7 +53,7 @@ export const data = {
               props: {
                 avatarSrc:
                   "https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg",
-                headlineText: "Aarav!", //title
+                headlineText: "{{firstName}} {{lastName}}!",
                 title: "You're invi to Product Leaders Forum Bangalore 2026",
                 description:
                   "A curated gathering of product leaders shaping the next decade of product innovation, AI, and digital experiences.",
@@ -139,7 +139,7 @@ export const data = {
               enabled: true,
               order: 40,
               props: {
-                title: "A personal message for you, Aarav",
+                title: "A personal message for you, {{firstName}}",
                 description: "Priya recorded this short invitation to personally invite you.",
               },
             },
@@ -346,7 +346,7 @@ export const data = {
             props: {
               title: "Thank You",
               description:
-                "Aarav, your seat has been reserved for Product Leaders Forum Bangalore 2026.",
+                "{{firstName}}, your seat has been reserved for Product Leaders Forum Bangalore 2026.",
             },
           },
           {
@@ -463,4 +463,20 @@ export const data = {
       },
     ],
   },
+  variables: [
+    {
+      name: "firstName",
+      value: "Aarav",
+      previewValue: "milan",
+      fallbackValue: "lastname",
+      type: "text",
+    },
+    {
+      name: "lastName",
+      value: "Kumar",
+      previewValue: "kumar",
+      fallbackValue: "lastname",
+      type: "text",
+    }
+  ],
 };

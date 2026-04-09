@@ -2,6 +2,10 @@ import type { SurfaceData } from "./types";
 import { renderWithinBody } from "./body";
 import { resolveBlockComponent } from "./component";
 import {
+  applySurfaceTemplateVariables,
+  type TemplateVariableMode,
+} from "./templateVariables";
+import {
   getRenderableBlocks,
   getRenderableScreens,
   normalizeSurfaceData,
@@ -10,11 +14,25 @@ import {
 
 export { renderWithinBody } from "./body";
 export { resolveBlockComponent } from "./component";
+export {
+  applySurfaceTemplateVariables,
+  type ApplySurfaceTemplateVariablesOptions,
+  type TemplateVariableMode,
+} from "./templateVariables";
 export { getRenderableBlocks, getRenderableScreens, resolveActiveScreen } from "./utils";
 export type { SurfaceData, SurfaceBlock, SurfaceTheme, SurfaceScreen } from "./types";
 
-export function SurfaceRenderer({ surface }: { surface: unknown }) {
-  const normalizedSurface: SurfaceData = normalizeSurfaceData(surface);
+export function SurfaceRenderer({
+  surface,
+  templateMode = "live",
+}: {
+  surface: unknown;
+  /** `"preview"` uses `previewValue` from `variables` (e.g. /delightview). */
+  templateMode?: TemplateVariableMode;
+}) {
+  const normalizedSurface: SurfaceData = normalizeSurfaceData(
+    applySurfaceTemplateVariables(surface, { mode: templateMode }),
+  );
   const { screens, activeScreenId } = normalizedSurface.data;
   const renderableScreens = getRenderableScreens(screens);
   const activeScreen = resolveActiveScreen(renderableScreens, activeScreenId);

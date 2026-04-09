@@ -5,7 +5,7 @@ import { SurfaceDataProvider, useSurfaceData } from "@/providers/postMessageData
 
 function DelightViewContent() {
   const { surface } = useSurfaceData();
-  return <SurfaceRenderer surface={surface} />;
+  return <SurfaceRenderer surface={surface} templateMode="preview" />;
 }
 
 export default function DelightView() {
