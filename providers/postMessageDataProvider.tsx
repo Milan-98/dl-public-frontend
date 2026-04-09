@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { data as defaultSurfaceData } from "@/app/data2";
+import { setActiveScreenInSurface } from "@/components/body/deletethisafterdemo";
 
 const PARENT_ORIGIN = process.env.NEXT_PUBLIC_SURFACE_PARENT_ORIGIN?.trim() || null;
 const ALLOWED_ORIGINS = (process.env.NEXT_PUBLIC_SURFACE_ALLOWED_ORIGINS ?? "")
@@ -17,9 +18,13 @@ const READY_MAX_ATTEMPTS = 20;
 
 type SurfaceDataContextValue = {
   surface: unknown;
+  setActiveScreenId: (screenId: string) => void;
 };
 
-const SurfaceDataContext = createContext<SurfaceDataContextValue | null>(null);
+const SurfaceDataContext = createContext<SurfaceDataContextValue>({
+  surface: defaultSurfaceData,
+  setActiveScreenId: () => {},
+});
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -36,6 +41,10 @@ export function SurfaceDataProvider({ children }: { children: ReactNode }) {
   const lastRevisionRef = useRef(-1);
   const trustedOriginRef = useRef<string | null>(PARENT_ORIGIN);
   const hasReceivedPayloadRef = useRef(false);
+
+  const setActiveScreenId = (screenId: string) => {
+    setSurface((prevSurface: unknown) => setActiveScreenInSurface(prevSurface, screenId));
+  };
 
   useEffect(() => {
     const isEmbedded = window.parent !== window;
@@ -100,17 +109,12 @@ export function SurfaceDataProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <SurfaceDataContext.Provider value={{ surface }}>
+    <SurfaceDataContext.Provider value={{ surface, setActiveScreenId }}>
       {children}
     </SurfaceDataContext.Provider>
   );
 }
 
 export function useSurfaceData() {
-  const context = useContext(SurfaceDataContext);
-  if (!context) {
-    throw new Error("useSurfaceData must be used within SurfaceDataProvider");
-  }
-
-  return context;
+  return useContext(SurfaceDataContext);
 }
