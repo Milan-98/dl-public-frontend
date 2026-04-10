@@ -40,29 +40,6 @@ function resolveForMode(
   return row.fallbackValue;
 }
 
-function buildSubstituter(variables: unknown, mode: TemplateVariableMode): (s: string) => string {
-  const list = Array.isArray(variables) ? variables : [];
-  const byName = new Map<
-    string,
-    { value: string; previewValue: string; fallbackValue: string }
-  >();
-  for (const item of list) {
-    const row = parseVariableRow(item);
-    if (row) byName.set(row.name, row);
-  }
-
-  return (s: string) =>
-    s.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (full, name: string) => {
-      const row = byName.get(name);
-      if (!row) return full;
-      const resolved = resolveForMode(row, mode);
-      if (mode === "preview") {
-        return `${PREVIEW_MARK_START}${resolved}${PREVIEW_MARK_END}`;
-      }
-      return resolved;
-    });
-}
-
 function deepSubstitute(
   value: unknown,
   substituter: (s: string) => string,
@@ -110,6 +87,40 @@ export function applySurfaceTemplateVariables(
 ): unknown {
   if (!isRecord(surface)) return surface;
   const mode = options?.mode ?? "live";
-  const substituter = buildSubstituter(surface.variables, mode);
+  const markPreviewSubstitutions = !(
+    mode === "preview" &&
+    isRecord(surface.settings) &&
+    surface.settings.textHighlightInPreview === false
+  );
+  const substituter = buildSubstituterWithOptions(surface.variables, mode, {
+    markPreviewSubstitutions,
+  });
   return deepSubstitute(surface, substituter, { isRoot: true, depth: 0 });
+}
+
+function buildSubstituterWithOptions(
+  variables: unknown,
+  mode: TemplateVariableMode,
+  options: { markPreviewSubstitutions: boolean },
+): (s: string) => string {
+  const list = Array.isArray(variables) ? variables : [];
+  const byName = new Map<
+    string,
+    { value: string; previewValue: string; fallbackValue: string }
+  >();
+  for (const item of list) {
+    const row = parseVariableRow(item);
+    if (row) byName.set(row.name, row);
+  }
+
+  return (s: string) =>
+    s.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (full, name: string) => {
+      const row = byName.get(name);
+      if (!row) return full;
+      const resolved = resolveForMode(row, mode);
+      if (mode === "preview" && options.markPreviewSubstitutions) {
+        return `${PREVIEW_MARK_START}${resolved}${PREVIEW_MARK_END}`;
+      }
+      return resolved;
+    });
 }

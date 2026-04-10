@@ -460,6 +460,9 @@ export const data = {
         },
       ],
     },
+    settings: {
+      textHighlightInPreview: false,
+    },
     variables: [
       {
         id: 'firstName',

@@ -24,6 +24,9 @@ export type SurfaceScreen = {
 };
 
 export type SurfaceData = {
+  settings?: {
+    textHighlightInPreview?: boolean;
+  };
   data: {
     activeScreenId?: string;
     screens: SurfaceScreen[];
