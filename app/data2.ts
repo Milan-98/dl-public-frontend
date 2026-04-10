@@ -6,7 +6,7 @@ export const data = {
       surfaceId: 'boost-registration-invitation-success',
     },
     data: {
-      activeScreenId: 'boost-registration-invite-screen-1',
+      activeScreenId: 'boost-registration-invite-screen-2',
       screens: [
         {
           id: 'boost-registration-invite-screen-1',
@@ -50,7 +50,9 @@ export const data = {
               enabled: true,
               order: 10,
               props: {
-                avatarSrc:
+                avatarSrc1:
+                  'https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg',
+                avatarSrc2:
                   'https://dl-public-main-av0.pages.dev/surface/boost-registration/visitor-avatar.jpg',
                 headlineText: '{{firstName}} {{lastName}}!',
                 title: "You're invited to {{eventTitle}}",
