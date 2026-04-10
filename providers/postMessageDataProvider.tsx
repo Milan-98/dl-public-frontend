@@ -40,6 +40,7 @@ export function SurfaceDataProvider({ children }: { children: ReactNode }) {
   const [surface, setSurface] = useState<unknown>(defaultSurfaceData);
   const lastRevisionRef = useRef(-1);
   const trustedOriginRef = useRef<string | null>(PARENT_ORIGIN);
+  const trustedSourceRef = useRef<Window | null>(null);
   const hasReceivedPayloadRef = useRef(false);
 
   const setActiveScreenId = (screenId: string) => {
@@ -47,24 +48,44 @@ export function SurfaceDataProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    const isEmbedded = window.parent !== window;
-    if (!isEmbedded) return;
-
     let readyAttempts = 0;
     let readyTimer: number | null = null;
 
+    const getTargets = () => {
+      const targets: Window[] = [];
+
+      if (window.parent !== window) targets.push(window.parent);
+      try {
+        if (window.opener && !window.opener.closed) targets.push(window.opener);
+      } catch {
+        // Accessing opener can throw in some cross-origin cases.
+      }
+
+      return targets;
+    };
+
     const sendReady = () => {
       const targetOrigin = trustedOriginRef.current ?? "*";
-      window.parent.postMessage({ type: READY_TYPE }, targetOrigin);
+      const targets = getTargets();
+      for (const target of targets) {
+        try {
+          target.postMessage({ type: READY_TYPE }, targetOrigin);
+        } catch {
+          // Ignore transient failures while target window navigates/closes.
+        }
+      }
       readyAttempts += 1;
     };
 
     const onMessage = (event: MessageEvent) => {
-      if (event.source !== window.parent) return;
+      const targets = getTargets();
+      const sourceWindow = event.source as Window | null;
+      if (!sourceWindow || !targets.includes(sourceWindow)) return;
       if (!isAllowedOrigin(event.origin)) return;
 
       const trustedOrigin = trustedOriginRef.current;
       if (trustedOrigin && trustedOrigin !== event.origin) return;
+      if (trustedSourceRef.current && trustedSourceRef.current !== sourceWindow) return;
 
       const messageData = isRecord(event.data) ? event.data : null;
       if (!messageData || messageData.type !== MESSAGE_TYPE) return;
@@ -77,18 +98,19 @@ export function SurfaceDataProvider({ children }: { children: ReactNode }) {
       lastRevisionRef.current = revision;
       hasReceivedPayloadRef.current = true;
       trustedOriginRef.current = event.origin;
+      trustedSourceRef.current = sourceWindow;
 
       if (readyTimer !== null) {
         window.clearInterval(readyTimer);
         readyTimer = null;
       }
 
-      if (event.source && "postMessage" in event.source) {
-        (event.source as Window).postMessage({ type: ACK_TYPE, revision }, event.origin);
+      if ("postMessage" in sourceWindow) {
+        sourceWindow.postMessage({ type: ACK_TYPE, revision }, event.origin);
       }
     };
 
-    sendReady();
+    if (getTargets().length > 0) sendReady();
     readyTimer = window.setInterval(() => {
       if (hasReceivedPayloadRef.current || readyAttempts >= READY_MAX_ATTEMPTS) {
         if (readyTimer !== null) {
@@ -98,6 +120,7 @@ export function SurfaceDataProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      if (getTargets().length === 0) return;
       sendReady();
     }, READY_RETRY_MS);
 
